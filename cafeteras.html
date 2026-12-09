@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compara el precio de cafeteras de cápsulas Nespresso Original, Vertuo, Dolce Gusto y multicápsula en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza.">
-<title>Qué cafetera de cápsulas comprar en Chile: precios de hoy · ¿Cuál me conviene?</title>
+<meta name="description" content="Compara el precio de cafeteras de cápsulas (Nespresso Original, Vertuo, Dolce Gusto y multicápsula), superautomáticas de grano y de goteo en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza.">
+<title>Qué cafetera comprar en Chile: cápsulas, superautomáticas y goteo · ¿Cuál me conviene?</title>
 <link rel="canonical" href="https://cualmeconviene.cl/cafeteras">
 <meta name="theme-color" content="#0D1330">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="¿Cuál me conviene?">
 <meta property="og:title" content="Cafeteras de cápsulas Nespresso, Vertuo y Dolce Gusto: compara precios · ¿Cuál me conviene?">
-<meta property="og:description" content="Compara el precio de cafeteras de cápsulas Nespresso Original, Vertuo, Dolce Gusto y multicápsula en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza.">
+<meta property="og:description" content="Compara el precio de cafeteras de cápsulas (Nespresso Original, Vertuo, Dolce Gusto y multicápsula), superautomáticas de grano y de goteo en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza.">
 <meta property="og:url" content="https://cualmeconviene.cl/cafeteras">
 <meta property="og:image" content="https://cualmeconviene.cl/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <link rel="icon" href="/assets/puma-icono-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/assets/puma-icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Cafeteras de cápsulas Nespresso, Vertuo y Dolce Gusto: compara precios · ¿Cuál me conviene?", "url": "https://cualmeconviene.cl/cafeteras", "inLanguage": "es-CL", "description": "Compara el precio de cafeteras de cápsulas Nespresso Original, Vertuo, Dolce Gusto y multicápsula en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Cafeteras de cápsulas Nespresso, Vertuo y Dolce Gusto: compara precios · ¿Cuál me conviene?", "url": "https://cualmeconviene.cl/cafeteras", "inLanguage": "es-CL", "description": "Compara el precio de cafeteras de cápsulas (Nespresso Original, Vertuo, Dolce Gusto y multicápsula), superautomáticas de grano y de goteo en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza."}</script>
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/fotos.js?v=63142c52"></script>
@@ -662,7 +662,7 @@ const tipoDe = p => p.sis;
 const grupo = p => p.sis;
 const ML_MAX = Math.max(...PHONES.map(p => p.ml || 0));
 const extTxt = p => p.ext === 'centrifusion' ? 'Centrifusión (la cápsula gira)' : p.ext === 'goteo' ? 'Goteo (el agua pasa por un filtro)' : p.ext === 'grano' ? 'Muele el grano y extrae a ' + p.bar + ' bar' : p.bar ? 'Presión de ' + p.bar + ' bar' : 'Presión (bomba de espresso)';
-const sinTaza = p => p.sis === 'Goteo' ? (p.jarra ? 'jarra de ' + num(p.jarra) + ' L' : 'jarra') : cap(p) ? 'según la cápsula' : 'a tu gusto';
+const sinTaza = p => p.sis === 'Goteo' ? (p.jarra ? 'jarra de ' + num(p.jarra) + ' L' : 'jarra') : cap(p) ? 'según la cápsula' : 'taza a tu gusto';
 const metrica = p => p.ml || 0;
 /* Más café por tu plata: mililitros de la taza más grande por peso (las que dependen de la cápsula cuentan como 200 ml) */
 const valor = p => (p.ml || 200) / pr(p);
