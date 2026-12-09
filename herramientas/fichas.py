@@ -127,7 +127,10 @@ def cap_lv(q):
 
 
 def ext_cf(q):
-    return 'Centrifusión (la cápsula gira)' if q.get('ext') == 'centrifusion' else f"Presión de {q.get('bar')} bar"
+    if q.get('ext') == 'goteo': return 'Goteo (el agua pasa por un filtro)'
+    if q.get('ext') == 'grano': return f"Muele el grano y extrae a {q.get('bar')} bar"
+    if q.get('ext') == 'centrifusion': return 'Centrifusión (la cápsula gira)'
+    return f"Presión de {q.get('bar')} bar" if q.get('bar') else 'Presión (bomba de espresso)'
 
 CATN = {'Entrada': 'Gamer de entrada', 'Media': 'Gamer gama media', 'Alta': 'Gamer gama alta', 'Muy alta': 'Gamer gama muy alta'}
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -312,7 +315,7 @@ def categoria(x):
     if x['k'] == 'lv': return TIPO_LV.get(tipo_lv(q), 'Lavadora')
     if x['k'] == 'as': return TIPO_AS.get(q.get('tipo'), 'Aspiradora')
     if x['k'] == 'bt': return TIPO_BT.get(q.get('tipo'), 'Batidora')
-    if x['k'] == 'cf': return 'Cafetera de cápsulas ' + q.get('sis', '')
+    if x['k'] == 'cf': return {'Superautomática': 'Cafetera superautomática', 'Espresso manual': 'Cafetera espresso manual', 'Goteo': 'Cafetera de goteo'}.get(q.get('sis')) or 'Cafetera de cápsulas ' + q.get('sis', '')
     if x['k'] == 'fr': return TIPO_FR.get(q.get('tipo'), 'Freidora de aire')
     if x['k'] == 'ac': return TIPO_AC.get(q.get('tipo'), 'Aire acondicionado')
     if x['k'] == 'co': return 'Colchón de ' + TAM_CO.get(q.get('tam'), '')
@@ -360,7 +363,7 @@ def specs_cortas(x):
         return ', '.join(t for t in [f"{num(q['l'])} litros", f"{miles(q['w'])} W" if q.get('w') else None, 'panel digital' if q.get('dig') else 'manual',
                                      'con visor' if q.get('vis') else None] if t)
     if x['k'] == 'cf':
-        return ', '.join(t for t in [ext_cf(q), f"tazas de hasta {q['ml']} ml" if q.get('ml') else 'tamaño según la cápsula',
+        return ', '.join(t for t in [ext_cf(q), f"tazas de hasta {q['ml']} ml" if q.get('ml') else (f"jarra de {num(q['jarra'])} L" if q.get('jarra') else 'tamaño según la cápsula' if q.get('sis') not in ('Superautomática', 'Espresso manual', 'Goteo') else None),
                                      f"estanque {num(q['dep'])} L" if q.get('dep') else None, q.get('leche')] if t)
     return ', '.join(t for t in [q.get('chip'), f"{q['ram']} GB RAM" if q.get('ram') else None, gb(q['gb']), f"{q['size']}\"" if q.get('size') else None,
                                  f"{q['bat']:,} mAh".replace(',', '.') if q.get('bat') else None, q.get('net') if x['k'] == 'tb' else None] if t)
@@ -443,7 +446,7 @@ def tabla_tecnica(x):
                   ('Visor', 'Sí' if q.get('vis') else None), ('Modelo', q.get('model'))]
     elif x['k'] == 'cf':
         filas += [('Sistema', q.get('sis')), ('Cómo extrae el café', ext_cf(q)),
-                  ('Taza más grande', f"{q['ml']} ml" if q.get('ml') else 'Según la cápsula'), ('Tamaños de taza', q.get('tam')),
+                  ('Taza más grande', f"{q['ml']} ml" if q.get('ml') else (f"Jarra de {num(q['jarra'])} L" if q.get('jarra') else 'Según la cápsula' if q.get('sis') not in ('Superautomática', 'Espresso manual', 'Goteo') else 'A tu gusto')), ('Tamaños de taza', q.get('tam')),
                   ('Estanque de agua', f"{num(q['dep'])} L" if q.get('dep') else None), ('Leche', q.get('leche') or 'No'),
                   ('Cápsulas', q.get('compat') or {'Nespresso Original': 'Nespresso Original y compatibles de otras marcas', 'Nespresso Vertuo': 'Solo Nespresso Vertuo',
                                                    'Dolce Gusto': 'Nescafé Dolce Gusto y compatibles'}.get(q.get('sis'))),
