@@ -1,4 +1,4 @@
-Fotos nuevas: 0 · con error: 7 · total en la carpeta: 1290
+Fotos nuevas: 81 · con error: 7 · total en la carpeta: 1371
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -6,3 +6,84 @@ ERROR	tv500122	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/At
 ERROR	tv500123	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406504551/full_image-2000406504551
 ERROR	tv500124	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000407481714/full_image-2000407481714
 ERROR	tv500125	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405858235/full_image-2000405858235
+ok	hm110	7 KB	media.falabella.com
+ok	hm111	13 KB	media.falabella.com
+ok	hm112	3 KB	media.falabella.com
+ok	hm113	3 KB	media.falabella.com
+ok	hm114	3 KB	media.falabella.com
+ok	co142	11 KB	media.falabella.com
+ok	co143	6 KB	media.falabella.com
+ok	co144	11 KB	media.falabella.com
+ok	cf23	11 KB	media.falabella.com
+ok	cf24	9 KB	media.falabella.com
+ok	cf25	9 KB	media.falabella.com
+ok	cf26	10 KB	media.falabella.com
+ok	cf27	11 KB	media.falabella.com
+ok	cf28	8 KB	media.falabella.com
+ok	cf29	10 KB	media.falabella.com
+ok	cf30	9 KB	media.falabella.com
+ok	cf31	8 KB	media.falabella.com
+ok	cf32	13 KB	media.falabella.com
+ok	as53	2 KB	media.falabella.com
+ok	as54	9 KB	media.falabella.com
+ok	as55	13 KB	media.falabella.com
+ok	as56	5 KB	media.falabella.com
+ok	as57	15 KB	media.falabella.com
+ok	as58	25 KB	media.falabella.com
+ok	as59	15 KB	media.falabella.com
+ok	as60	6 KB	media.falabella.com
+ok	as61	8 KB	media.falabella.com
+ok	as62	7 KB	media.falabella.com
+ok	as63	10 KB	media.falabella.com
+ok	as64	10 KB	media.falabella.com
+ok	tv544748	15 KB	media.falabella.com
+ok	tv544750	14 KB	media.falabella.com
+ok	tv115507	14 KB	media.falabella.com
+ok	tv266115	14 KB	media.falabella.com
+ok	tv544766	13 KB	media.falabella.com
+ok	tv544768	13 KB	media.falabella.com
+ok	tv575413	11 KB	media.falabella.com
+ok	tv656536	13 KB	media.falabella.com
+ok	tv575973	12 KB	media.falabella.com
+ok	tv725379	16 KB	media.falabella.com
+ok	tv695644	12 KB	media.falabella.com
+ok	tv111167	29 KB	media.falabella.com
+ok	tv242792	16 KB	media.falabella.com
+ok	tv480299	15 KB	media.falabella.com
+ok	lv54	3 KB	media.falabella.com
+ok	lv55	3 KB	media.falabella.com
+ok	lv56	2 KB	media.falabella.com
+ok	lv57	3 KB	media.falabella.com
+ok	lv58	2 KB	media.falabella.com
+ok	lv59	4 KB	media.falabella.com
+ok	lv60	3 KB	media.falabella.com
+ok	lv61	2 KB	media.falabella.com
+ok	ck120	4 KB	media.falabella.com
+ok	ck121	4 KB	media.falabella.com
+ok	ck122	5 KB	media.falabella.com
+ok	ck123	7 KB	media.falabella.com
+ok	ck124	5 KB	media.falabella.com
+ok	ck125	6 KB	media.falabella.com
+ok	bt30	10 KB	media.falabella.com
+ok	bt31	7 KB	media.falabella.com
+ok	bt32	10 KB	media.falabella.com
+ok	bt33	12 KB	media.falabella.com
+ok	bt34	3 KB	media.falabella.com	(foto chica: 287 px, agrandada)
+ok	fr74	4 KB	media.falabella.com
+ok	fr75	10 KB	media.falabella.com
+ok	fr76	13 KB	media.falabella.com
+ok	fr77	13 KB	media.falabella.com
+ok	ac61	9 KB	media.falabella.com
+ok	ac62	10 KB	media.falabella.com
+ok	ac63	10 KB	media.falabella.com
+ok	ac64	9 KB	media.falabella.com
+ok	ac65	6 KB	media.falabella.com
+ok	ac66	6 KB	media.falabella.com
+ok	ac67	6 KB	media.falabella.com
+ok	tb123092	7 KB	media.falabella.com
+ok	tb926454	11 KB	media.falabella.com
+ok	a148	16 KB	media.falabella.com
+ok	a149	16 KB	media.falabella.com
+ok	a150	18 KB	media.falabella.com
+ok	a151	22 KB	media.falabella.com
+ok	a152	8 KB	media.falabella.com
