@@ -1,8 +1,8 @@
 # ¿Cuál me conviene?
 
-> Comparador de precios independiente de Chile (cualmeconviene.cl). Revisa cada día el precio del mismo equipo en 18 tiendas y operadoras chilenas, guarda su historial y muestra dónde está más barato hoy. No vende equipos: enlaza a la tienda. Precios en pesos chilenos (CLP), revisados el 14-12-2026.
+> Comparador de precios independiente de Chile (cualmeconviene.cl). Revisa cada día el precio del mismo equipo en 18 tiendas y operadoras chilenas, guarda su historial y muestra dónde está más barato hoy. No vende equipos: enlaza a la tienda. Precios en pesos chilenos (CLP), revisados el 15-12-2026.
 
-Cubre 1279 equipos con precio hoy: tecnología (notebooks, celulares, tablets, televisores, consolas) y hogar (lavadoras, aires acondicionados, cocinas, hornos, freidoras de aire, aspiradoras, cafeteras, batidoras, colchones).
+Cubre 1272 equipos con precio hoy: tecnología (notebooks, celulares, tablets, televisores, consolas) y hogar (lavadoras, aires acondicionados, cocinas, hornos, freidoras de aire, aspiradoras, cafeteras, batidoras, colchones).
 
 Tiendas revisadas: Apple Store, Claro, Dolce Gusto, Easy, Entel, Falabella, Movistar, Nespresso, PCFactory, Paris, Ripley, Sodimac, Tienda HP, Tienda LG, Tienda Samsung, Tienda Sindelen, Tienda Xiaomi, WOM.
 
@@ -16,17 +16,17 @@ Tiendas revisadas: Apple Store, Claro, Dolce Gusto, Easy, Entel, Falabella, Movi
 
 ## Categorías
 
-- [Notebooks](https://cualmeconviene.cl/notebooks): 177 equipos con precio hoy
+- [Notebooks](https://cualmeconviene.cl/notebooks): 170 equipos con precio hoy
 - [Celulares](https://cualmeconviene.cl/celulares): 181 equipos con precio hoy
 - [Tablets](https://cualmeconviene.cl/tablets): 44 equipos con precio hoy
-- [Televisores](https://cualmeconviene.cl/televisores): 164 equipos con precio hoy
+- [Televisores](https://cualmeconviene.cl/televisores): 163 equipos con precio hoy
 - [Consolas](https://cualmeconviene.cl/consolas): 9 equipos con precio hoy
 - [Lavadoras y secadoras](https://cualmeconviene.cl/lavadoras): 61 equipos con precio hoy
 - [Aspiradoras](https://cualmeconviene.cl/aspiradoras): 64 equipos con precio hoy
 - [Batidoras](https://cualmeconviene.cl/batidoras): 34 equipos con precio hoy
 - [Cafeteras](https://cualmeconviene.cl/cafeteras): 32 equipos con precio hoy
 - [Freidoras de aire](https://cualmeconviene.cl/freidoras-de-aire): 75 equipos con precio hoy
-- [Aires acondicionados](https://cualmeconviene.cl/aires-acondicionados): 63 equipos con precio hoy
+- [Aires acondicionados](https://cualmeconviene.cl/aires-acondicionados): 64 equipos con precio hoy
 - [Cocinas y encimeras](https://cualmeconviene.cl/cocinas-y-encimeras): 123 equipos con precio hoy
 - [Hornos y microondas](https://cualmeconviene.cl/hornos-y-microondas): 109 equipos con precio hoy
 - [Colchones](https://cualmeconviene.cl/colchones): 143 equipos con precio hoy
