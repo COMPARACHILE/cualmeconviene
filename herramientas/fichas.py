@@ -40,6 +40,7 @@ CATS = {
     'ck': ('Cocinas y encimeras', 'cocinas-y-encimeras', 'cocina', 'Cocinas', True),
     'hm': ('Hornos y microondas', 'hornos-y-microondas', 'horno', 'Hornos', False),
     'co': ('Colchones', 'colchones', 'colchon', 'Colchones', False),
+    'pf': ('Perfumes', 'perfumes', 'perfume', 'Perfumes', False),
 }
 
 
@@ -57,6 +58,9 @@ TIPO_BT = {'pedestal': 'Batidora de pedestal', 'mano': 'Batidora de mano', 'inme
 TIPO_FR = {'Canasta': 'Freidora de aire de una canasta', 'Doble canasta': 'Freidora de aire de doble canasta', 'Horno': 'Horno freidora de aire'}
 TIPO_AC = {'split': 'Aire acondicionado split muro', 'portatil': 'Aire acondicionado portátil'}
 TIPO_CK = {'cocina': 'Cocina con horno', 'encimera': 'Encimera'}
+GEN_PF = {'h': 'hombre', 'm': 'mujer', 'u': 'unisex'}
+CONC_PF = {'edt': 'Eau de Toilette', 'edp': 'Eau de Parfum', 'parfum': 'Parfum'}
+DURA_PF = {'edt': 'unas 3 a 5 horas', 'edp': 'unas 6 a 8 horas', 'parfum': '8 horas o más'}
 TIPO_HM = {'horno': 'Horno empotrable', 'mesa': 'Horno de mesa', 'microondas': 'Microondas'}
 COMB_CK = {'gas': 'Gas', 'induccion': 'Inducción', 'vitro': 'Vitrocerámica'}
 EF_HM = {'A+++': 15, 'A++': 15, 'A+': 15, 'A': 12, 'B': 9, 'C': 7, 'D': 4, 'E': 2, 'F': 2, 'G': 2}
@@ -224,7 +228,7 @@ def equipos():
         out.append(dict(k='tv', eq=p, id=p['id'], marca=p['brand'], nombre=p['name']))
     for p in extra.get('cs', (None, None, []))[2]:
         out.append(dict(k='cs', eq=p, id=p['id'], marca=p['plat'], nombre=p['name']))
-    for k in ('lv', 'as', 'bt', 'cf', 'fr', 'ac', 'ck', 'hm', 'co'):
+    for k in ('lv', 'as', 'bt', 'cf', 'fr', 'ac', 'ck', 'hm', 'co', 'pf'):
         for p in extra.get(k, (None, None, []))[2]:
             out.append(dict(k=k, eq=p, id=p['id'], marca=p['brand'], nombre=p['name']))
     for x in out:
@@ -318,6 +322,7 @@ def categoria(x):
     if x['k'] == 'cf': return {'Superautomática': 'Cafetera superautomática', 'Espresso manual': 'Cafetera espresso manual', 'Goteo': 'Cafetera de goteo'}.get(q.get('sis')) or 'Cafetera de cápsulas ' + q.get('sis', '')
     if x['k'] == 'fr': return TIPO_FR.get(q.get('tipo'), 'Freidora de aire')
     if x['k'] == 'ac': return TIPO_AC.get(q.get('tipo'), 'Aire acondicionado')
+    if x['k'] == 'pf': return 'Perfume de ' + GEN_PF.get(q.get('gen'), 'hombre')
     if x['k'] == 'co': return 'Colchón de ' + TAM_CO.get(q.get('tam'), '')
     if x['k'] == 'ck': return TIPO_CK.get(q.get('tipo'), 'Cocina')
     if x['k'] == 'hm': return TIPO_HM.get(q.get('tipo'), 'Horno')
@@ -345,6 +350,8 @@ def specs_cortas(x):
         return ', '.join(t for t in [f"{miles(q['w'])} W" if q.get('w') else None, f"{q['vel']} velocidades" if q.get('vel') else None,
                                      (('vaso ' if q.get('tipo') == 'inmersion' else 'bol ') + num(q['bowl']) + ' L') if q.get('bowl') else None,
                                      'bol de acero' if q.get('metal') else None] if t)
+    if x['k'] == 'pf':
+        return ', '.join(t for t in [CONC_PF.get(q.get('conc')), f"{q['ml']} ml", q.get('fam')] if t)
     if x['k'] == 'co':
         return ', '.join(t for t in [TAM_CO.get(q.get('tam')) + f" ({q['ancho']} cm)", TIPO_CO.get(q.get('tipo'), 'Colchón').replace('Colchón de ', '').replace('Colchón ', '') + (f" {q['sistema']}" if q.get('sistema') else ''),
                                      f"firmeza {q['firmeza'].lower()}" if q.get('firmeza') else None] if t)
@@ -408,6 +415,11 @@ def tabla_tecnica(x):
         filas += [('Tipo', TIPO_BT.get(q.get('tipo'))), ('Potencia', f"{miles(q['w'])} W" if q.get('w') else None),
                   ('Velocidades', q.get('vel')), ('Bol o vaso', f"{num(q['bowl'])} L" if q.get('bowl') else None),
                   ('Bol de acero', 'Sí' if q.get('metal') else None), ('Turbo', 'Sí' if q.get('turbo') else None), ('Modelo', q.get('model'))]
+    elif x['k'] == 'pf':
+        filas += [('Para', GEN_PF.get(q.get('gen'), '').capitalize()), ('Concentración', CONC_PF.get(q.get('conc'))),
+                  ('Duración en la piel', DURA_PF.get(q.get('conc'))), ('Tamaño', f"{q['ml']} ml"),
+                  ('Precio por 100 ml', plata(x['os'][0]['p'] / q['ml'] * 100) if x['os'] else None),
+                  ('Familia olfativa', q.get('fam')), ('Marca', x['marca'])]
     elif x['k'] == 'co':
         filas += [('Tamaño', f"{TAM_CO.get(q.get('tam'))} ({q['ancho']} cm de ancho)"), ('Tipo', TIPO_CO.get(q.get('tipo'))),
                   ('Tipo de resortes', q.get('sistema')), ('Firmeza', q.get('firmeza')), ('Marca', x['marca']), ('Modelo', q.get('model'))]
@@ -671,7 +683,7 @@ def pagina(x, url, fotos, hist, todos, urls, hoy_txt, hoy, mins=None):
         cands = [y for y in cands if bool(y['eq'].get('refurb')) == bool(q.get('refurb'))]
     elif x['k'] == 'cs':
         cands = [y for y in cands if (y['eq'].get('tipo') == 'tv') == (q.get('tipo') == 'tv')] or cands
-    elif x['k'] in ('lv', 'as', 'bt', 'cf', 'fr', 'ck', 'hm', 'co'):
+    elif x['k'] in ('lv', 'as', 'bt', 'cf', 'fr', 'ck', 'hm', 'co', 'pf'):
         cands = [y for y in cands if categoria(y) == categoria(x)] or cands
     elif x['k'] == 'ac':
         cands = [y for y in cands if categoria(y) == categoria(x) and abs(y['eq']['btu'] - q['btu']) <= 3000] or [y for y in cands if categoria(y) == categoria(x)] or cands

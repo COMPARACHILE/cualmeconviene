@@ -58,7 +58,7 @@ EXTRA = {'tb': ('tablets.html', 'tablet'), 'tv': ('televisores.html', 'televisor
          'lv': ('lavadoras.html', 'lavadora'), 'as': ('aspiradoras.html', 'aspiradora'), 'bt': ('batidoras.html', 'batidora'),
          'cf': ('cafeteras.html', 'cafetera'), 'fr': ('freidoras-de-aire.html', 'freidora'), 'ac': ('aires-acondicionados.html', 'aire-acondicionado'),
          'ck': ('cocinas-y-encimeras.html', 'cocina'), 'hm': ('hornos-y-microondas.html', 'horno'),
-         'co': ('colchones.html', 'colchon')}
+         'co': ('colchones.html', 'colchon'), 'pf': ('perfumes.html', 'perfume')}
 
 
 def cargar_extra():
