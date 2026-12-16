@@ -2,7 +2,7 @@
 
 > Comparador de precios independiente de Chile (cualmeconviene.cl). Revisa cada día el precio del mismo equipo en 18 tiendas y operadoras chilenas, guarda su historial y muestra dónde está más barato hoy. No vende equipos: enlaza a la tienda. Precios en pesos chilenos (CLP), revisados el 16-12-2026.
 
-Cubre 1275 equipos con precio hoy: tecnología (notebooks, celulares, tablets, televisores, consolas) y hogar (lavadoras, aires acondicionados, cocinas, hornos, freidoras de aire, aspiradoras, cafeteras, batidoras, colchones).
+Cubre 1319 equipos con precio hoy: tecnología (notebooks, celulares, tablets, televisores, consolas) y hogar (lavadoras, aires acondicionados, cocinas, hornos, freidoras de aire, aspiradoras, cafeteras, batidoras, colchones).
 
 Tiendas revisadas: Apple Store, Claro, Dolce Gusto, Easy, Entel, Falabella, Movistar, Nespresso, PCFactory, Paris, Ripley, Sodimac, Tienda HP, Tienda LG, Tienda Samsung, Tienda Sindelen, Tienda Xiaomi, WOM.
 
@@ -30,6 +30,7 @@ Tiendas revisadas: Apple Store, Claro, Dolce Gusto, Easy, Entel, Falabella, Movi
 - [Cocinas y encimeras](https://cualmeconviene.cl/cocinas-y-encimeras): 123 equipos con precio hoy
 - [Hornos y microondas](https://cualmeconviene.cl/hornos-y-microondas): 110 equipos con precio hoy
 - [Colchones](https://cualmeconviene.cl/colchones): 143 equipos con precio hoy
+- [Perfumes](https://cualmeconviene.cl/perfumes): 44 equipos con precio hoy
 
 ## Guías de compra (se actualizan cada día con los precios del día)
 
