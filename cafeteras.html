@@ -6,7 +6,7 @@
 <meta name="description" content="Compara el precio de cafeteras de cápsulas (Nespresso Original, Vertuo, Dolce Gusto y multicápsula), superautomáticas de grano y de goteo en Falabella, Paris, Ripley y las tiendas oficiales. Te explicamos cómo extrae el café cada una y cuánto café hace por taza.">
 <title>Qué cafetera comprar en Chile: cápsulas, superautomáticas y goteo · ¿Cuál me conviene?</title>
 <link rel="canonical" href="https://cualmeconviene.cl/cafeteras">
-<meta name="theme-color" content="#0D1330">
+<meta name="theme-color" content="#0F2A3A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="¿Cuál me conviene?">
@@ -46,7 +46,7 @@
   --gold-ink: #3A2800;
   --warn: #7A4A00;
   --warn-soft: #FBEBCF;
-  --nav-bg: #0D1330;
+  --nav-bg: #0F2A3A;
   --nav-fg: #F2F5FF;
   --nav-muted: #A5AFD6;
   --f-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
@@ -57,14 +57,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0A0E1F; --surface: #131A33; --surface-2: #1B2345; --ink: #EAEEFF; --muted: #9DA6CC; --line: #29325E;
     --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --deal: #4BE0A0; --deal-soft: #0F3B2B;
-    --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #070A18;
+    --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #071822;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0A0E1F; --surface: #131A33; --surface-2: #1B2345; --ink: #EAEEFF; --muted: #9DA6CC; --line: #29325E;
   --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --deal: #4BE0A0; --deal-soft: #0F3B2B;
-  --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #070A18;
+  --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #071822;
   color-scheme: dark;
 }
 
@@ -106,7 +106,7 @@ a { color: inherit; }
 @media (max-width: 640px) { .nav { display: none; } .top { position: static; } }
 
 /* Portada */
-.hero { background: linear-gradient(120deg, #0D1330 0%, #1B2A78 100%); color: var(--nav-fg); padding-block: 34px 36px; }
+.hero { background: linear-gradient(120deg, #0F2A3A 0%, #1E4A5E 100%); color: var(--nav-fg); padding-block: 34px 36px; }
 .heroIn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: stretch; }
 @media (min-width: 900px) { .heroIn { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; } }
 .hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; max-width: 16ch; }
@@ -784,7 +784,7 @@ function render() {
   $('budgetMinOut').textContent = fmt(st.min);
   $('budgetCount').textContent = `${PHONES.filter(p => pr(p) <= st.max && pr(p) >= st.min).length} ${NOUN} entre ${fmt(st.min)} y ${fmt(st.max)}`;
   if (!list.length) {
-    $('list').innerHTML = `<div class="empty"><h3>No encontré ${NOUN} con esos filtros</h3><p>Sube el precio máximo o quita algún filtro.</p><button type="button" class="ghost" id="clearEmpty">Quitar todos los filtros</button></div>`;
+    $('list').innerHTML = `<div class="empty"><img src="/assets/puma-sello.webp" alt="" width="64" height="64" style="margin:0 auto 8px;border-radius:50%"><h3>Busqué y no hay ni uno</h3><p>No encontré ${NOUN} con esos filtros. Sube el precio máximo o quita algún filtro.</p><button type="button" class="ghost" id="clearEmpty">Quitar todos los filtros</button></div>`;
     $('moreBtn').hidden = true; return;
   }
   $('list').innerHTML = list.slice(0, limit).map(card).join('');

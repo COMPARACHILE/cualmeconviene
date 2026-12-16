@@ -8,10 +8,10 @@ e = html.escape
 ESTILO = '''<style>
 .calc{display:grid;gap:14px;max-width:560px;margin:18px 0}
 .calc label{display:grid;gap:6px;font-weight:600}
-.calc input,.calc select{font:inherit;padding:12px 14px;border:1.5px solid #c9cfe6;border-radius:12px;background:#fff;color:#0E1533;min-height:46px}
-.calc button{font:inherit;font-weight:700;padding:13px 18px;border:0;border-radius:12px;background:#FFD84D;color:#0E1533;cursor:pointer;min-height:46px}
+.calc input,.calc select{font:inherit;padding:12px 14px;border:1.5px solid #c9cfe6;border-radius:12px;background:#fff;color:#0F2A3A;min-height:46px}
+.calc button{font:inherit;font-weight:700;padding:13px 18px;border:0;border-radius:12px;background:#FFD84D;color:#0F2A3A;cursor:pointer;min-height:46px}
 .calc button:focus-visible,.calc input:focus-visible,.calc select:focus-visible{outline:3px solid #3B4FD6;outline-offset:2px}
-.res{border:2px solid #0E1533;border-radius:16px;padding:16px 18px;margin:14px 0;background:#fff}
+.res{border:2px solid #0F2A3A;border-radius:16px;padding:16px 18px;margin:14px 0;background:#fff}
 .res[hidden]{display:none}
 .res .gran{font-size:1.9rem;font-weight:800;margin:0}
 </style>'''

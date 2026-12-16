@@ -706,7 +706,7 @@ def pagina(x, url, fotos, hist, todos, urls, hoy_txt, hoy, mins=None):
 <title>{e(tit)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITIO}{url}">
-<meta name="theme-color" content="#0E1533">
+<meta name="theme-color" content="#0F2A3A">
 <meta property="og:type" content="product">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="¿Cuál me conviene?">
@@ -1046,7 +1046,7 @@ def pagina_guia(g, cands, fotos, urls, hoy_txt, hoy):
 <title>{e(tit)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITIO}{url}">
-<meta name="theme-color" content="#0E1533">
+<meta name="theme-color" content="#0F2A3A">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="¿Cuál me conviene?">
@@ -1330,6 +1330,7 @@ def pagina_ofertas_reales(base, r, fotos, hoy_txt, hoy, mov=None):
              else '<p>Hoy ningún equipo está en su precio más bajo con al menos 5% bajo lo habitual. Vuelve mañana.</p>')
     txt = (f'Revisé {n} equipos en cualmeconviene.cl: {len(reales)} están hoy en el precio más bajo que hemos visto. Mira cuáles son ofertas reales:')
     cuerpo = (f'<h1>Ofertas reales hoy: equipos en su precio más bajo</h1>'
+              + '<p class="pumaDice"><img src="/assets/puma-sello.webp" alt="" width="44" height="44" decoding="async"><span><b>El puma dice:</b> Ojo, que muchas «ofertas» son precios inflados. Estas sí son reales: nunca los habíamos visto tan baratos.</span></p>' + f''
               f'<p class="sp">Comparamos el precio de hoy de cada equipo con todo lo que hemos visto {e(desde_txt)}. '
               f'De {n} equipos con historial, <b>{len(reales)}</b> ({pct_r}%) están en su precio más bajo y al menos 5% bajo lo habitual. '
               f'Revisado el {e(hoy_txt)}.</p>'
@@ -1403,6 +1404,7 @@ def pagina_bajones(base, baj, urls, fotos, hoy_txt, hoy):
                  '<a href="/black-friday">Black Friday</a>.</p>')
         comp = ''
     cuerpo = (f'<h1>Bajones de precio de hoy</h1>'
+              + ('<p class="pumaDice"><img src="/assets/puma-sello.webp" alt="" width="44" height="44" decoding="async"><span><b>El puma dice:</b> ¡Bajó harto! Estos equipos están más baratos que en la revisión anterior. Aprovecha antes de que vuelvan a subir.</span></p>' if n else '<p class="pumaDice"><img src="/assets/puma-sello.webp" alt="" width="44" height="44" decoding="async"><span><b>El puma dice:</b> Hoy no bajó nada que valga la pena. Mañana vuelvo a revisar.</span></p>') + f''
               f'<p class="sp">Equipos que cuestan menos que en nuestra revisión anterior. Precios revisados el {e(hoy_txt)}. '
               'Contamos solo bajas de al menos 3% y $3.000, sin cupones, y dejamos fuera las caídas de más de 60%, que suelen ser errores de la tienda.</p>'
               f'{comp}<section class="bloque"><h2>{n} equipos que bajaron</h2>{lista}</section>'

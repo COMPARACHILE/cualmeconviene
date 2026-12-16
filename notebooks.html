@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0D1330">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070A18">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0F2A3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071822">
 <meta name="description" content="Notebooks gamer, para estudiar y trabajar: el mismo equipo en varias tiendas de Chile, con su procesador y el precio más bajo de hoy.">
 
 
 <title>Qué notebook comprar en Chile: mejores calidad-precio y precios de hoy · ¿Cuál me conviene?</title>
 <link rel="canonical" href="https://cualmeconviene.cl/notebooks">
-<meta name="theme-color" content="#0D1330">
+<meta name="theme-color" content="#0F2A3A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="¿Cuál me conviene?">
@@ -50,7 +50,7 @@
   --gold-ink: #3A2800;
   --warn: #7A4A00;
   --warn-soft: #FBEBCF;
-  --nav-bg: #0D1330;
+  --nav-bg: #0F2A3A;
   --nav-fg: #F2F5FF;
   --nav-muted: #A5AFD6;
   --f-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
@@ -61,14 +61,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0A0E1F; --surface: #131A33; --surface-2: #1B2345; --ink: #EAEEFF; --muted: #9DA6CC; --line: #29325E;
     --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --deal: #4BE0A0; --deal-soft: #0F3B2B;
-    --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #070A18;
+    --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #071822;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0A0E1F; --surface: #131A33; --surface-2: #1B2345; --ink: #EAEEFF; --muted: #9DA6CC; --line: #29325E;
   --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --deal: #4BE0A0; --deal-soft: #0F3B2B;
-  --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #070A18;
+  --warn: #F2C46B; --warn-soft: #3A2E12; --nav-bg: #071822;
   color-scheme: dark;
 }
 
@@ -110,7 +110,7 @@ a { color: inherit; }
 @media (max-width: 640px) { .nav { display: none; } .top { position: static; } }
 
 /* Portada */
-.hero { background: linear-gradient(120deg, #0D1330 0%, #1B2A78 100%); color: var(--nav-fg); padding-block: 34px 36px; }
+.hero { background: linear-gradient(120deg, #0F2A3A 0%, #1E4A5E 100%); color: var(--nav-fg); padding-block: 34px 36px; }
 .heroIn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: stretch; }
 @media (min-width: 900px) { .heroIn { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; } }
 .hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; max-width: 16ch; }
@@ -1281,7 +1281,7 @@ function render() {
 
   if (!list.length) {
     $('list').className = '';
-    $('list').innerHTML = `<div class="empty"><h3>No encontré notebooks con esos filtros</h3><p>Prueba otro precio o quita un filtro.</p><button type="button" class="ghost" id="clearEmpty">Quitar todos los filtros</button></div>`;
+    $('list').innerHTML = `<div class="empty"><img src="/assets/puma-sello.webp" alt="" width="64" height="64" style="margin:0 auto 8px;border-radius:50%"><h3>Busqué y no hay ni uno</h3><p>No encontré notebooks con esos filtros. Prueba otro precio o quita un filtro.</p><button type="button" class="ghost" id="clearEmpty">Quitar todos los filtros</button></div>`;
     $('moreBtn').hidden = true;
     return;
   }
@@ -1421,7 +1421,7 @@ function renderSugg() {
       return `<button type="button" class="sg" role="option" data-name="${esc(n.name)}"><span class="sgN">${esc(n.name)}</span><span class="sgS">${esc(spec)}</span><span class="sgP">${fmt(o[0].p)}<small>en ${STORES[o[0].s].name}${o.length > 1 ? ' · ' + o.length + ' tiendas' : ''}</small></span></button>`;
     }).join('');
     h += `<button type="button" class="sg sgAll" role="option" data-all="1">Ver ${all.length === 1 ? 'el resultado' : 'los ' + all.length + ' resultados'} para “${esc(q)}” →</button>`;
-  } else if (!brands.length) h = `<p class="sgNone">No encontramos equipos para “${esc(q)}”. Prueba con la marca, el procesador o la tarjeta gráfica.</p>`;
+  } else if (!brands.length) h = `<p class="sgNone">No hay ni uno para “${esc(q)}”. Prueba con la marca, el procesador o la tarjeta gráfica.</p>`;
   $('sugg').innerHTML = h; $('sugg').hidden = false; $('q').setAttribute('aria-expanded', 'true'); sgIdx = -1;
 }
 function showAllResults() { closeSugg(); catFilter = null; refresh(); goto('compara'); $('q').blur(); }

@@ -23,7 +23,17 @@
   CMC.pago = o => o && o.p0 ? `<span class="pago cup" title="Precio con el cupón ${esc(o.cup.c)}. Sin cupón ${fmt(o.p0)}">con cupón</span>` : !o || !o.c ? '' : `<span class="pago" title="${esc(o.note || 'Precio con un medio de pago de la tienda')}">${/transfer/i.test(o.note || '') ? 'transferencia' : 'con tarjeta'}</span>`;
 
   /* Sello del puma: solo para el mejor calidad-precio de cada grupo */
-  CMC.sello = extra => `<span class="sello"><img src="${PUMA}" alt="" width="26" height="26" decoding="async"><span>Elegido por el puma${extra ? `<small>${esc(extra)}</small>` : ''}</span></span>`;
+  /* 16-12-2026: lleva la huella del puma y siempre dice por qué lo eligió */
+  const HUELLA = '<svg class="huella" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.6" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="14.4" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/></svg>';
+  CMC.huella = HUELLA;
+  CMC.sello = extra => `<span class="sello"><span class="selloH">${HUELLA}</span><span>Elegido por el puma<small>${esc(extra || 'Mejor calidad-precio hoy')}</small></span></span>`;
+  /* Por qué el puma eligió este equipo, con sus precios de hoy */
+  CMC.motivo = (os, ficha) => {
+    const b = os[0], m = window.CMC_MINIMOS && window.CMC_MINIMOS[ficha];
+    if (m && b.p <= m[0]) return 'Nunca lo vimos tan barato';
+    if (os.length > 2 && os[os.length - 1].p > b.p) return `El más barato de ${os.length} tiendas`;
+    return 'Mejor calidad-precio hoy';
+  };
 
   /* Sello "Mínimo histórico": el equipo está en su precio más bajo desde que lo seguimos.
      Los datos vienen de assets/fichas.js (CMC_MINIMOS, lo arma herramientas/fichas.py con cada cambio de precios).
@@ -94,7 +104,7 @@
     return `<article class="c3${e.sello ? ' elegido' : ''}"${e.anchor ? ` id="${esc(e.anchor)}"` : ''}>
       <a class="c3-foto pvA" href="${esc(e.ficha)}" tabindex="-1" aria-hidden="true">${e.art}</a>
       <div class="c3-info">
-        ${e.sello ? CMC.sello(e.sello === true ? '' : e.sello) : ''}
+        ${e.sello ? CMC.sello(e.sello === true ? CMC.motivo(os, e.ficha) : e.sello) : ''}
         ${CMC.minimo(e.ficha, b.p)}
         ${e.tags && e.tags.length ? `<p class="c3-tags">${e.tags.join('')}</p>` : ''}
         <h3><a class="aFicha" href="${esc(e.ficha)}">${esc(e.nombre)}</a></h3>

@@ -68,7 +68,7 @@ function marco({ sitio, titulo, intro, filas, extra = '', correo, motivo, baja }
 <body style="margin:0;padding:0;background:#F3F5FA">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F5FA"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DCE1EE;border-radius:18px;overflow:hidden">
-<tr><td style="background:#0E1533;padding:16px 22px"><a href="${esc(sitio)}" style="text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:19px;color:#FFD84D"><img src="${esc(sitio)}/assets/puma-icono-96.png" width="32" height="32" alt="" style="vertical-align:middle;border-radius:50%;margin-right:8px">¿Cuál me conviene?</a></td></tr>
+<tr><td style="background:#0F2A3A;padding:16px 22px"><a href="${esc(sitio)}" style="text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:19px;color:#FFD84D"><img src="${esc(sitio)}/assets/puma-icono-96.png" width="32" height="32" alt="" style="vertical-align:middle;border-radius:50%;margin-right:8px">¿Cuál me conviene?</a></td></tr>
 <tr><td style="padding:22px 22px 6px;font-family:Arial,Helvetica,sans-serif;color:#10152B">
 <h1 style="margin:0;font-size:22px;line-height:1.25">${esc(titulo)}</h1>
 <p style="margin:8px 0 6px;font-size:15px;line-height:1.5;color:#566082">${intro}</p>

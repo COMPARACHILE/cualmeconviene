@@ -7,7 +7,7 @@
 <meta name="description" content="Compara el precio del mismo notebook, celular, tablet, televisor, consola, lavadora, aspiradora, batidora, cafetera, aire acondicionado, cocina, encimera, horno o microondas en Falabella, Paris, Ripley, PCFactory, las operadoras y las tiendas oficiales de cada marca. Precios revisados a diario y la recomendación del puma.">
 <title>¿Cuál me conviene? Compara precios de tecnología y electrodomésticos en Chile</title>
 <link rel="canonical" href="https://cualmeconviene.cl/">
-<meta name="theme-color" content="#0E1533">
+<meta name="theme-color" content="#0F2A3A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="¿Cuál me conviene?">
@@ -33,14 +33,15 @@
 @font-face { font-family: 'Bricolage Grotesque'; src: url(/assets/fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url(/assets/fonts/dmsans.woff2) format('woff2'); font-weight: 100 1000; font-display: swap; }
 :root {
-  --noche: #0E1533;
-  --noche-2: #18214A;
+  --noche: #0F2A3A;
+  --noche-2: #173B4F;
   --papel: #F3F5FA;
   --blanco: #FFFFFF;
   --tinta: #10152B;
   --gris: #566082;
   --borde: #DCE1EE;
   --amarillo: #FFD84D;
+  --cobre: #D9824B;
   --amarillo-tinta: #2A2100;
   --verde: #0B7F57;
   --verde-suave: #DDF5EA;
@@ -58,7 +59,7 @@
   :root:not([data-theme="light"]) {
     --papel: #0A0F24; --blanco: #131A36; --tinta: #EAEEFF; --gris: #9DA6CC; --borde: #283160;
     --verde: #4BE0A0; --verde-suave: #0F3B2B; --mas: #FF9A6B; --mas-suave: #3B2116;
-    --surface-2: #1B2345; --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --noche: #080C1E; --noche-2: #121A3B;
+    --surface-2: #1B2345; --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --noche: #071822; --noche-2: #10303F;
     color-scheme: dark;
   }
 }
@@ -77,7 +78,7 @@ button, input { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Cabecera ---------- */
-.cab { background: var(--noche); color: #F2F5FF; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.cab { background: var(--noche); color: #F2F5FF; border-bottom: 2px solid var(--cobre); }
 .cabIn { display: flex; align-items: center; gap: 12px 28px; min-height: 68px; flex-wrap: wrap; padding-block: 8px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.3rem/1 var(--f-display); letter-spacing: -0.02em; white-space: nowrap; min-height: 44px; }
 .marca img { width: 40px; height: 40px; border-radius: 50%; }
@@ -92,7 +93,7 @@ button, input { font: inherit; color: inherit; }
 @media (max-width: 719px) { .cats { margin-left: 0; width: 100%; margin-inline: -12px; } .cats span { display: none; } }
 
 /* ---------- Portada ---------- */
-.portada { background: var(--noche); color: #F2F5FF; padding-block: 40px 0; overflow: hidden; }
+.portada { background: url(/assets/cordillera.svg) center bottom / 100% 180px no-repeat, var(--noche); color: #F2F5FF; padding-block: 40px 0; overflow: hidden; }
 .portadaIn { display: grid; gap: 40px; align-items: center; }
 .portadaIn > * { min-width: 0; }
 @media (min-width: 980px) { .portadaIn { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 48px; padding-block: 24px 8px; } }
@@ -394,9 +395,9 @@ button, input { font: inherit; color: inherit; }
   <div class="wrap portadaIn">
     <div>
       <img class="pumaMovil" src="/assets/puma-verano.webp" alt="" width="416" height="525" decoding="async">
-      <p class="fresco"><i aria-hidden="true"></i><span id="fresco">Precios revisados a diario</span></p>
-      <h1 id="titulo">El mismo equipo, en la tienda más barata.</h1>
-      <p class="bajada" id="bajada">Revisamos cada día los precios de tecnología y electrodomésticos en las tiendas, operadoras y tiendas oficiales de Chile, y te mostramos dónde cuestan menos.</p>
+      <p class="fresco"><i aria-hidden="true"></i><span id="fresco">El puma revisa los precios a diario</span></p>
+      <h1 id="titulo">Que no te pasen gato por liebre.</h1>
+      <p class="bajada" id="bajada">El puma revisa cada día los precios de tecnología y electrodomésticos en las tiendas, operadoras y tiendas oficiales de Chile, y te dice dónde está más barato el mismo equipo.</p>
       <form class="busca" role="search" action="/notebooks" id="busca">
         <label class="sr" for="q">Busca un notebook, celular, televisor, consola, lavadora, aspiradora, batidora, cafetera, aire acondicionado, cocina, horno o microondas</label>
         <div class="buscaCaja">
@@ -411,7 +412,20 @@ button, input { font: inherit; color: inherit; }
 
     <div class="escena">
       <img class="pumaHero" src="/assets/puma-verano.webp" alt="El puma en modo verano, con short de baño, lentes de sol y su lupa" width="416" height="525" fetchpriority="high" decoding="async">
-      <p class="globo" aria-hidden="true">Ya po, encuentra la oferta antes de ir a la playa.</p>
+      <p class="globo" id="globo" aria-hidden="true">Ya po, encuentra la oferta antes de ir a la playa.</p>
+      <script>
+      /* El puma según la época: verano (dic-feb), vuelta a clases (mar), Fiestas Patrias (sept) y el de siempre el resto del año */
+      (() => {
+        const m = +new Intl.DateTimeFormat('es-CL', { month: 'numeric', timeZone: 'America/Santiago' }).format(new Date());
+        const T = m === 12 || m <= 2 ? null
+          : m === 3 ? ['clases', 'El puma con mochila, listo para la vuelta a clases', 'Vuelta a clases: el notebook más barato, sin perder la mañana.']
+          : m === 9 ? ['patrias', 'El puma con chupalla para Fiestas Patrias', '¡Viva Chile! Y que vivan los precios bajos.']
+          : ['normal', 'El puma con su lupa revisando precios', 'Yo reviso las tiendas, tú eliges. Así de fácil.'];
+        if (!T) return;
+        document.querySelectorAll('.pumaHero, .pumaMovil').forEach(i => { i.src = '/assets/puma-' + T[0] + '.webp'; if (i.alt) i.alt = T[1]; });
+        document.getElementById('globo').textContent = T[2];
+      })();
+      </script>
       <article class="ficha carga" id="ficha" aria-roledescription="carrusel" aria-label="La oferta del día en cada categoría">
         <div class="fichaTop"><p id="fichaEt">La oferta del día</p><span id="fichaSello"></span></div>
         <!-- Una oferta por categoría. Pestañas, deslizar con el dedo, flechas y cambio automático que se puede pausar -->
@@ -463,7 +477,7 @@ button, input { font: inherit; color: inherit; }
 <main>
   <section class="sec wrap" aria-labelledby="ahorroT">
     <div class="secCab">
-      <div><h2 id="ahorroT">Donde más ahorras hoy</h2><p>El mismo modelo cuesta distinto según la tienda. Estos son los que tienen la mayor diferencia.</p></div>
+      <div><h2 id="ahorroT">Donde más lucas te ahorras hoy</h2><p>El mismo modelo cuesta distinto según la tienda. Estos son los que tienen la mayor diferencia.</p></div>
       <div class="flechas"><button type="button" id="rielAtras" aria-label="Ver anteriores" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="rielAdelante" aria-label="Ver más"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
     <div class="riel" id="riel" tabindex="0" aria-label="Equipos con mayor diferencia de precio">
@@ -472,7 +486,7 @@ button, input { font: inherit; color: inherit; }
   </section>
 
   <section class="sec wrap" aria-labelledby="catT">
-    <div class="secCab"><div><h2 id="catT">¿Qué estás buscando?</h2></div></div>
+    <div class="secCab"><div><h2 id="catT">¿Qué andas buscando?</h2></div></div>
     <div class="cat2">
       <div class="cat">
         <div>
@@ -666,7 +680,7 @@ button, input { font: inherit; color: inherit; }
 <!-- fichas:guias --><section class="sec wrap" aria-labelledby="guiasT"><div class="secCab"><div><h2 id="guiasT">Guías del puma</h2><p>Los que más convienen según lo que necesitas. Se actualizan solas con los precios de cada día.</p></div></div><div class="guiasH"><a class="guiaC" href="/black-friday"><span class="guiaF"><img src="/assets/puma-sello.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="guiaT"><small>Del 27 al 30 de noviembre</small><strong>Black Friday 2026: fechas y precios de referencia</strong><span>Mira el precio habitual y el más bajo que hemos visto antes de comprar.</span><b>Ver precios de referencia</b></span></a><a class="guiaC" href="/bajones"><span class="guiaF"><img src="/assets/puma-sello.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="guiaT"><small>Se actualiza cada día</small><strong>Bajones de precio de hoy</strong><span>Los equipos que cuestan menos que ayer, con lo que valían antes.</span><b>Ver los bajones</b></span></a><a class="guiaC" href="/ofertas-reales"><span class="guiaF"><img src="/assets/puma-sello.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="guiaT"><small>Detector de ofertas</small><strong>¿Es una oferta real o un precio inflado?</strong><span>Qué equipos están hoy en el precio más bajo que hemos visto.</span><b>Ver ofertas reales</b></span></a><a class="guiaC" href="/guia/mejor-notebook-para-estudiar-hasta-500-mil"><span class="guiaF"><img src="/assets/p/a3.webp" alt="" width="480" height="480" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="guiaT"><small>Notebooks · Guía del puma</small><strong>Mejor notebook para estudiar hasta $500.000</strong><span>Hoy gana el ASUS Vivobook 14 X1404VA-EB1660W, a $399.990 en Paris.</span><b>Ver los 10 que más convienen</b></span></a></div></section><!-- /fichas:guias -->
 
   <section class="sec wrap" id="como" aria-labelledby="comoT">
-    <div class="secCab"><div><h2 id="comoT">Cómo funciona</h2><p>Sin registrarte ni dejar datos.</p></div></div>
+    <div class="secCab"><div><h2 id="comoT">Cómo trabaja el puma</h2><p>Sin registrarte ni dejar datos.</p></div></div>
     <ol class="pasos">
       <li><b>Busca o elige una categoría</b><span>Filtra por precio, marca o por lo que necesitas: juegos, estudio, batería, cámara.</span></li>
       <li><b>Compara el mismo equipo</b><span>Ves el precio en cada tienda, operadora o tienda oficial de la marca, con el más barato marcado en verde y lo que importa en cada categoría: potencia, kilos, succión o tamaño de taza.</span></li>
@@ -913,11 +927,11 @@ fetch('/assets/portada.json', { cache: 'no-cache' }).then(r => r.json()).catch((
   if (ultima) {
     const [d, m] = ultima.split('-');
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    $('fresco').textContent = `Precios revisados el ${+d} de ${MES[+m - 1]}`;
+    $('fresco').textContent = `El puma revisó los precios el ${+d} de ${MES[+m - 1]}`;
     $('recoFecha').textContent = `Mejor calidad-precio con los precios del ${+d} de ${MES[+m - 1]}.`;
   }
   const nTiendas = new Set(TODO.flatMap(e => e.os.map(o => o.s))).size;
-  $('bajada').innerHTML = `Revisamos cada día el precio de <b>${TODO.length} equipos de tecnología y electrodomésticos</b> en ${nTiendas} tiendas, operadoras y tiendas oficiales de Chile, y te mostramos dónde cuestan menos.`;
+  $('bajada').innerHTML = `El puma ya revisó hoy el precio de <b>${TODO.length} equipos de tecnología y electrodomésticos</b> en ${nTiendas} tiendas, operadoras y tiendas oficiales de Chile. Tú solo elige: te decimos dónde está más barato el mismo equipo.`;
   const desde = l => fmt(Math.min(...l.map(e => e.best.p)));
   if (NB.length) $('cuentaNb').innerHTML = `<b>${NB.length}</b> equipos desde <b>${desde(NB)}</b>`;
   const nRef = PH.filter(e => e.raw.refurb).length;
@@ -1057,7 +1071,7 @@ fetch('/assets/portada.json', { cache: 'no-cache' }).then(r => r.json()).catch((
     if (l.length) {
       const grupo = (k, tit) => { const g = l.filter(e => e.k === k).slice(0, 4); return g.length ? `<span class="sgT">${tit}</span>` + g.map(e => `<a class="sg" role="option" href="${e.href}">${foto(e)}<span><span class="sgN">${esc(e.nombre)}</span><span class="sgK">${esc(e.spec)}</span></span><span class="sgP">${fmt(e.best.p)}<small>en ${sn(e.best.s)}</small></span></a>`).join('') : ''; };
       h = grupo('nb', 'Notebooks') + grupo('ph', 'Celulares') + grupo('tb', 'Tablets') + grupo('tv', 'Televisores') + grupo('cs', 'Consolas') + grupo('lv', 'Lavado') + grupo('as', 'Aspiradoras') + grupo('bt', 'Batidoras') + grupo('cf', 'Cafeteras') + grupo('fr', 'Freidoras de aire') + grupo('ac', 'Aires acondicionados') + grupo('ck', 'Cocinas y encimeras') + grupo('hm', 'Hornos y microondas') + grupo('co', 'Colchones') + `<a class="sgTodo" role="option" href="${destino(t, l)}">Ver ${l.length === 1 ? 'el resultado' : 'los ' + l.length + ' resultados'} para "${esc(t)}"</a>`;
-    } else h = `<p class="sgNada">No encontramos "${esc(t)}". Prueba con la marca o el modelo, por ejemplo Lenovo, RTX 4060 o Galaxy.</p>`;
+    } else h = `<p class="sgNada">No hay ni uno con "${esc(t)}". Prueba con la marca o el modelo, por ejemplo Lenovo, RTX 4060 o Galaxy.</p>`;
     sug.innerHTML = h; sug.hidden = false; q.setAttribute('aria-expanded', 'true'); idx = -1;
   }
   q.addEventListener('input', sugiere);

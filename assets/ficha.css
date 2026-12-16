@@ -1,7 +1,7 @@
 /* Ficha de un equipo (notebook/<nombre> y celular/<nombre>). Misma línea que la portada:
    foto sobre blanco, el precio más bajo grande y en verde lo que ahorras. */
 :root {
-  --noche: #0E1533; --papel: #F3F5FA; --blanco: #FFFFFF; --tinta: #10152B; --gris: #566082; --borde: #DCE1EE;
+  --noche: #0F2A3A; --papel: #F3F5FA; --blanco: #FFFFFF; --tinta: #10152B; --gris: #566082; --borde: #DCE1EE;
   --amarillo: #FFD84D; --verde: #0B7F57; --verde-suave: #DDF5EA; --mas: #C2410C;
   --bg: var(--papel); --surface: var(--blanco); --surface-2: #ECEFF7; --ink: var(--tinta); --muted: var(--gris); --line: var(--borde);
   --accent: #2E57FF; --accent-ink: #fff; --accent-soft: #E2E8FF; --sale: var(--amarillo); --nav-bg: var(--noche); --nav-fg: #F2F5FF; --nav-muted: #A5AFD6;
@@ -11,7 +11,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --papel: #0A0F24; --blanco: #131A36; --tinta: #EAEEFF; --gris: #9DA6CC; --borde: #283160; --verde: #4BE0A0; --verde-suave: #0F3B2B; --mas: #FF9A6B;
-    --surface-2: #1B2345; --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --noche: #080C1E;
+    --surface-2: #1B2345; --accent: #7F99FF; --accent-ink: #0A1030; --accent-soft: #1F2B6B; --noche: #071822;
     color-scheme: dark;
   }
 }
