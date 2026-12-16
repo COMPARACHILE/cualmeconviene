@@ -1,4 +1,4 @@
-Fotos nuevas: 2 · con error: 12 · total en la carpeta: 1421
+Fotos nuevas: 0 · con error: 12 · total en la carpeta: 1421
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -7,9 +7,7 @@ ERROR	tv500123	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/At
 ERROR	tv500124	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000407481714/full_image-2000407481714
 ERROR	tv500125	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405858235/full_image-2000405858235
 ERROR	pf11	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000409724833/full_image-2000409724833
-ok	pf47	7 KB	cl-dam-resizer.ecomm.cencosud.com
 ERROR	pf48	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000341640222/full_image-2000341640222
 ERROR	pf49	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/5137/MPM10003764884/full_image-1
-ok	pf50	3 KB	cl-dam-resizer.ecomm.cencosud.com
 ERROR	pf51	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410535756/full_image-2000410535756
 ERROR	pf52	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8341/MPM10000598397/full_image-1
