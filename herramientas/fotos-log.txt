@@ -1,4 +1,4 @@
-Fotos nuevas: 0 · con error: 7 · total en la carpeta: 1371
+Fotos nuevas: 43 · con error: 8 · total en la carpeta: 1414
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -6,3 +6,47 @@ ERROR	tv500122	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/At
 ERROR	tv500123	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406504551/full_image-2000406504551
 ERROR	tv500124	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000407481714/full_image-2000407481714
 ERROR	tv500125	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405858235/full_image-2000405858235
+ok	pf1	11 KB	media.falabella.com
+ok	pf2	12 KB	media.falabella.com
+ok	pf3	7 KB	media.falabella.com
+ok	pf4	7 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf5	7 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf6	4 KB	media.falabella.com
+ok	pf7	6 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf8	11 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf9	24 KB	media.falabella.com
+ok	pf10	6 KB	media.falabella.com
+ERROR	pf11	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000409724833/full_image-2000409724833
+ok	pf12	5 KB	media.falabella.com
+ok	pf13	5 KB	media.falabella.com
+ok	pf14	12 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf15	9 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf16	7 KB	media.falabella.com
+ok	pf17	5 KB	cl-cenco-pim-resizer.ecomm.cencosud.com
+ok	pf18	6 KB	cl-cenco-pim-resizer.ecomm.cencosud.com
+ok	pf19	6 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf20	7 KB	media.falabella.com
+ok	pf21	6 KB	media.falabella.com
+ok	pf22	4 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf23	9 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf24	2 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf25	7 KB	media.falabella.com
+ok	pf26	5 KB	media.falabella.com
+ok	pf27	5 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf28	21 KB	media.falabella.com
+ok	pf29	12 KB	media.falabella.com
+ok	pf30	18 KB	media.falabella.com
+ok	pf31	2 KB	media.falabella.com
+ok	pf32	7 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf33	14 KB	media.falabella.com
+ok	pf34	9 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf35	5 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf36	4 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf37	7 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf38	8 KB	media.falabella.com
+ok	pf39	6 KB	cl-cenco-pim-resizer.ecomm.cencosud.com
+ok	pf40	8 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	pf41	6 KB	media.falabella.com
+ok	pf42	27 KB	media.falabella.com
+ok	pf43	13 KB	cl-cenco-pim-resizer.ecomm.cencosud.com
+ok	pf44	16 KB	cl-dam-resizer.ecomm.cencosud.com
