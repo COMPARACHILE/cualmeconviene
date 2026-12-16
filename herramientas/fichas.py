@@ -420,8 +420,7 @@ def tabla_tecnica(x):
                   ('Duración en la piel', DURA_PF.get(q.get('conc'))), ('Tamaño', f"{q['ml']} ml"),
                   ('Precio por 100 ml', plata(x['os'][0]['p'] / q['ml'] * 100) if x['os'] else None),
                   ('Familia olfativa', q.get('fam')), ('Marca', x['marca']),
-                  ('Lo recomienda', f"Andrés Perfume-Man en «{q['rec']['t']}» (YouTube)" if q.get('rec') else None),
-                  ('Dónde se vende', 'Solo en la web de la marca de Andrés Croxatto, con envío desde España e impuestos incluidos' if q.get('propia') else None)]
+                  ('Dónde se vende', 'Solo en la web de la marca, con envío desde España e impuestos incluidos' if q.get('propia') else None)]
     elif x['k'] == 'co':
         filas += [('Tamaño', f"{TAM_CO.get(q.get('tam'))} ({q['ancho']} cm de ancho)"), ('Tipo', TIPO_CO.get(q.get('tipo'))),
                   ('Tipo de resortes', q.get('sistema')), ('Firmeza', q.get('firmeza')), ('Marca', x['marca']), ('Modelo', q.get('model'))]
