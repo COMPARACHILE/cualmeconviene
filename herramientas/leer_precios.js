@@ -96,7 +96,7 @@ const LECTORES = {
     return p ? { p, c: 0, n: 'Precio oferta online Entel (solo equipo)' } : { e: 'sin precio' };
   },
   // Tiendas oficiales de cada marca (26-10-2026): precio público de la ficha, sin tarjeta
-  samsung: (h, u) => _samsung(h, u), lg: h => _oficial(h), hp: h => _oficial(h), nespresso: h => _oficial(h), sindelen: h => _oficial(h), dolcegusto: h => _oficial(h),
+  samsung: (h, u) => _samsung(h, u), lg: h => _oficial(h), hp: h => _oficial(h), nespresso: h => _oficial(h), sindelen: h => _oficial(h), croxatto: h => _croxatto(h), dolcegusto: h => _oficial(h),
   apple: (h, u) => _apple(h, u),
   movistar(h) {
     if (/schema.org\/OutOfStock/.test(h)) return { e: 'sin stock' };
@@ -114,6 +114,18 @@ const _precio = v => {
   return Math.round(parseFloat(t.replace(',', '.'))) || null;
 };
 const _agotado = a => /OutOfStock|SoldOut|Discontinued|out of stock|agotado/i.test(String(a || ''));
+/* Croxatto (Shopify, vende desde España): solo vale el precio del JSON-LD cuando viene en pesos chilenos.
+   Si la web muestra euros (pasa con el Oud), no se toca el precio: el resto del HTML trae precios en centavos de euro. */
+function _croxatto(h) {
+  for (const m of h.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+    let d; try { d = JSON.parse(m[1]); } catch (e) { continue; }
+    const o = d && d.offers && [].concat(d.offers)[0];
+    if (!o) continue;
+    if (_agotado(o.availability)) return { e: 'sin stock' };
+    if (o.priceCurrency === 'CLP' && _precio(o.price) > 1000) return { p: _precio(o.price), c: 0, n: 'Envío desde España e impuestos incluidos' };
+  }
+  return { e: 'sin precio' };
+}
 /* Ficha de tienda oficial: 1) JSON-LD (offers), 2) meta product:price:amount, 3) "price"/"inStock" (Nespresso) */
 function _oficial(h) {
   const ofertas = [];

@@ -59,8 +59,8 @@ TIPO_FR = {'Canasta': 'Freidora de aire de una canasta', 'Doble canasta': 'Freid
 TIPO_AC = {'split': 'Aire acondicionado split muro', 'portatil': 'Aire acondicionado portátil'}
 TIPO_CK = {'cocina': 'Cocina con horno', 'encimera': 'Encimera'}
 GEN_PF = {'h': 'hombre', 'm': 'mujer', 'u': 'unisex'}
-CONC_PF = {'edt': 'Eau de Toilette', 'edp': 'Eau de Parfum', 'parfum': 'Parfum'}
-DURA_PF = {'edt': 'unas 3 a 5 horas', 'edp': 'unas 6 a 8 horas', 'parfum': '8 horas o más'}
+CONC_PF = {'edc': 'Eau de Cologne', 'edt': 'Eau de Toilette', 'edp': 'Eau de Parfum', 'parfum': 'Parfum'}
+DURA_PF = {'edc': 'unas 2 a 3 horas', 'edt': 'unas 3 a 5 horas', 'edp': 'unas 6 a 8 horas', 'parfum': '8 horas o más'}
 TIPO_HM = {'horno': 'Horno empotrable', 'mesa': 'Horno de mesa', 'microondas': 'Microondas'}
 COMB_CK = {'gas': 'Gas', 'induccion': 'Inducción', 'vitro': 'Vitrocerámica'}
 EF_HM = {'A+++': 15, 'A++': 15, 'A+': 15, 'A': 12, 'B': 9, 'C': 7, 'D': 4, 'E': 2, 'F': 2, 'G': 2}
@@ -419,7 +419,9 @@ def tabla_tecnica(x):
         filas += [('Para', GEN_PF.get(q.get('gen'), '').capitalize()), ('Concentración', CONC_PF.get(q.get('conc'))),
                   ('Duración en la piel', DURA_PF.get(q.get('conc'))), ('Tamaño', f"{q['ml']} ml"),
                   ('Precio por 100 ml', plata(x['os'][0]['p'] / q['ml'] * 100) if x['os'] else None),
-                  ('Familia olfativa', q.get('fam')), ('Marca', x['marca'])]
+                  ('Familia olfativa', q.get('fam')), ('Marca', x['marca']),
+                  ('Lo recomienda', f"Andrés Perfume-Man en «{q['rec']['t']}» (YouTube)" if q.get('rec') else None),
+                  ('Dónde se vende', 'Solo en la web de la marca de Andrés Croxatto, con envío desde España e impuestos incluidos' if q.get('propia') else None)]
     elif x['k'] == 'co':
         filas += [('Tamaño', f"{TAM_CO.get(q.get('tam'))} ({q['ancho']} cm de ancho)"), ('Tipo', TIPO_CO.get(q.get('tipo'))),
                   ('Tipo de resortes', q.get('sistema')), ('Firmeza', q.get('firmeza')), ('Marca', x['marca']), ('Modelo', q.get('model'))]
