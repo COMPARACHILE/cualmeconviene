@@ -5010,9 +5010,11 @@
   "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000357680038/full_image-2000357680038."
  ],
  "pf59": [
+  "https://media.falabella.com/falabellaCL/155963747_01/w=600,h=600,fit=pad",
   "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000401760402/full_image-2000401760402"
  ],
  "pf60": [
+  "https://media.falabella.com/falabellaCL/158606622_01/w=600,h=600,fit=pad",
   "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000409991099/full_image-2000409991099"
  ],
  "pf61": [
@@ -5039,6 +5041,7 @@
   "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000412788143/full_image-2000412788143"
  ],
  "pf67": [
+  "https://media.falabella.com/falabellaCL/146590355_01/w=600,h=600,fit=pad",
   "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/paris/272315999/variant/images/fd509e32-689d-4590-8d00-84811777a90c/272315999-0000-001.jpg",
   "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000386456239/full_image-2000386456239."
  ],
@@ -5050,6 +5053,7 @@
   "https://rimage.ripley.cl/home.ripley/Attachment/MKP/8100/MPM10003435582/full_image-1"
  ],
  "pf70": [
+  "https://media.falabella.com/falabellaCL/151562052_01/w=600,h=600,fit=pad",
   "https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/prd-cl/product-medias/9d225862-994b-482a-94c4-dfe4f0e3efed/MKNHYYTAGO/MKNHYYTAGO-1/1695491348425-MKNHYYTAGO-1-1.jpg",
   "https://rimage.ripley.cl/home.ripley/Attachment/MKP/1686/MPM00014044860/full_image-1"
  ],
@@ -5079,5 +5083,8 @@
  ],
  "pf78": [
   "https://media.falabella.com/falabellaCL/80009785_1/w=600,h=600,fit=pad"
+ ],
+ "pf79": [
+  "https://media.falabella.com/falabellaCL/80721016_1/w=600,h=600,fit=pad"
  ]
 }
