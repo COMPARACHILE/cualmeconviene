@@ -1,4 +1,4 @@
-Fotos nuevas: 10 · con error: 24 · total en la carpeta: 1431
+Fotos nuevas: 5 · con error: 20 · total en la carpeta: 1436
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -11,25 +11,16 @@ ERROR	pf48	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attach
 ERROR	pf49	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/5137/MPM10003764884/full_image-1
 ERROR	pf51	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410535756/full_image-2000410535756
 ERROR	pf52	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8341/MPM10000598397/full_image-1
-ok	pf56	10 KB	media.falabella.com
-ok	pf57	12 KB	media.falabella.com
-ok	pf58	10 KB	media.falabella.com
-ERROR	pf59	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000401760402/full_image-2000401760402
-ERROR	pf60	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000409991099/full_image-2000409991099
+ok	pf59	11 KB	media.falabella.com
+ok	pf60	17 KB	media.falabella.com
 ERROR	pf61	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/9965/MPM10001962570/full_image-1.jpeg
 ERROR	pf62	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/7275/MPM10002094066/full_image-1.jpeg
-ok	pf63	30 KB	media.falabella.com
-ok	pf64	17 KB	media.falabella.com
 ERROR	pf65	HTTP Error 400: Bad Request	https://rimage.ripley.cl/home.ripley/Attachment/MKP/7369/MPM10002735704/full_image-1.png
 ERROR	pf66	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000412788143/full_image-2000412788143
-ERROR	pf67	HTTP Error 403: Forbidden	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/paris/272315999/variant/images/fd509e32-689d-4590-8d00-84811777a90c/272315999-0000-001.jpg
+ok	pf67	8 KB	media.falabella.com
 ERROR	pf68	HTTP Error 403: Forbidden	https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/prd-cl/product-medias/9d225862-994b-482a-94c4-dfe4f0e3efed/MK66X3FTOB/MK66X3FTOB-1/1767024007756-MK66X3FTOB-1-1.png
 ERROR	pf69	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8100/MPM10003435582/full_image-1
-ERROR	pf70	HTTP Error 403: Forbidden	https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/prd-cl/product-medias/9d225862-994b-482a-94c4-dfe4f0e3efed/MKNHYYTAGO/MKNHYYTAGO-1/1695491348425-MKNHYYTAGO-1-1.jpg
+ok	pf70	10 KB	media.falabella.com
 ERROR	pf71	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406498812/full_image-2000406498812
-ok	pf72	12 KB	media.falabella.com
-ok	pf73	14 KB	media.falabella.com
-ok	pf74	7 KB	media.falabella.com
 ERROR	pf75	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000401991028/full_image-2000401991028
-ok	pf76	6 KB	media.falabella.com
-ok	pf78	7 KB	media.falabella.com
+ok	pf79	15 KB	media.falabella.com
