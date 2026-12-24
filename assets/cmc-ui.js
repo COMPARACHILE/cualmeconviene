@@ -99,7 +99,8 @@
       : hi.p === b.p ? `Mismo precio en ${os.length} tiendas`
       : `${nom(b.s)}${empate > 1 ? ' y ' + (empate - 1) + ' más' : ''} · ${os.length} tiendas`;
     const conCupon = os.find(CMC.cuponVivo);
-    const ml = (window.CMC_ML || {})[String(e.dataId).replace(/^c-/, '')];   // enlace de afiliado, si hay
+    const ml = (window.CMC_ML || {})[String(e.dataId).replace(/^c-/, '')];   // enlace a Mercado Libre, si hay
+    const mlAf = ml && ml.startsWith('https://meli.la/');   // los del generador de afiliados
     const ir = `class="offer c3-ir" data-id="${esc(e.dataId)}" data-store="${b.s}" href="${esc(b.url)}" target="_blank" rel="noopener nofollow sponsored"`;
     const fila = o => `<li><a class="offer${o.p === b.p ? ' best' : ''}" data-id="${esc(e.dataId)}" data-store="${o.s}" href="${esc(o.url)}" target="_blank" rel="noopener nofollow sponsored"><i class="dot" style="background:${col(o.s)}"></i><span class="oname">${nom(o.s)}${o.note || o.seller || CMC.cuponVivo(o) ? `<small>${esc([CMC.cuponVivo(o) && !o.p0 ? 'Cupón ' + o.cup.c : '', o.note, o.seller].filter(Boolean).join(' · '))}</small>` : ''}</span><span class="oprice">${fmt(o.p)}${o.p > b.p ? `<small>+${fmt(o.p - b.p)}</small>` : ''}</span></a></li>`;
     return `<article class="c3${e.sello ? ' elegido' : ''}"${e.anchor ? ` id="${esc(e.anchor)}"` : ''}>
@@ -116,7 +117,7 @@
         ${conCupon ? CMC.cupon(conCupon, nom(conCupon.s)) : ''}
         ${multi && hi.p > b.p ? `<p class="c3-ahorro">Ahorras ${fmt(hi.p - b.p)}</p>` : ''}
         <div class="c3-acc"><a ${ir}>Ir a ${nom(b.s)}</a>${multi ? `<button type="button" class="c3-ver" aria-expanded="false">${os.length} precios</button>` : ''}</div>
-        ${ml ? `<p class="c3-ml"><a class="offer" data-id="${esc(e.dataId)}" data-store="ml" href="${esc(ml)}" target="_blank" rel="noopener nofollow sponsored">Ver en Mercado Libre</a><small>Enlace de afiliado, sin comparar precio</small></p>` : ''}
+        ${ml ? `<p class="c3-ml"><a class="offer" data-id="${esc(e.dataId)}" data-store="ml" href="${esc(ml)}" target="_blank" rel="noopener nofollow${mlAf ? ' sponsored' : ''}">Ver en Mercado Libre</a><small>${mlAf ? 'Enlace de afiliado, sin comparar precio' : 'Sin comparar precio'}</small></p>` : ''}
         ${multi ? `<ul class="c3-tiendas" hidden aria-label="Precio en cada tienda">${os.map(fila).join('')}</ul>` : ''}
         ${e.extra || ''}
       </div></article>`;
