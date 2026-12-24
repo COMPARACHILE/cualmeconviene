@@ -642,8 +642,8 @@ def mercadolibre(x):
     url = MERCADOLIBRE.get(x['id'])
     if not url:
         return ''
-    # Los enlaces de afiliado son los meli.la del generador; el resto son direcciones normales, sin comisión
-    afiliado = url.startswith('https://meli.la/')
+    # Los enlaces de afiliado son los del generador (meli.la o /social/<perfil>); el resto son direcciones normales, sin comisión
+    afiliado = url.startswith(('https://meli.la/', 'https://www.mercadolibre.cl/social/'))
     nota = 'Enlace de afiliado: si compras ahí, ganamos una comisión y tú pagas lo mismo. ' if afiliado else ''
     return (f'<p class="ml"><a class="tb" href="{e(url)}" target="_blank" rel="nofollow {"sponsored " if afiliado else ""}noopener" data-id="{("" if x["k"] == "nb" else "c-") + x["id"]}" data-store="ml">Ver en Mercado Libre</a>'
             f'<small>{nota}No comparamos su precio.</small></p>')
@@ -2297,7 +2297,7 @@ def main():
     open(os.path.join(RAIZ, 'assets', 'oficiales.js'), 'w', encoding='utf-8').write(
         '/* Generado por herramientas/fichas.py desde precios.OFICIALES: tiendas oficiales de cada marca. */\n'
         'window.CMC_OFICIALES = ' + json.dumps(precios.OFICIALES, ensure_ascii=False, separators=(',', ':')) + ';\n'
-        '/* Enlaces a Mercado Libre por equipo; los meli.la son de afiliado (herramientas/mercadolibre.json) */\n'
+        '/* Enlaces a Mercado Libre por equipo; los meli.la y /social/ son de afiliado (herramientas/mercadolibre.json) */\n'
         'window.CMC_ML = ' + json.dumps(MERCADOLIBRE, ensure_ascii=False, separators=(',', ':')) + ';\n')
     # Datos livianos para la portada: todas las categorías en un solo archivo (sin enlaces ni notas)
     port = []

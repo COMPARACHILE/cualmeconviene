@@ -100,7 +100,7 @@
       : `${nom(b.s)}${empate > 1 ? ' y ' + (empate - 1) + ' más' : ''} · ${os.length} tiendas`;
     const conCupon = os.find(CMC.cuponVivo);
     const ml = (window.CMC_ML || {})[String(e.dataId).replace(/^c-/, '')];   // enlace a Mercado Libre, si hay
-    const mlAf = ml && ml.startsWith('https://meli.la/');   // los del generador de afiliados
+    const mlAf = ml && /^https:\/\/(meli\.la|www\.mercadolibre\.cl\/social)\//.test(ml);   // los del generador de afiliados
     const ir = `class="offer c3-ir" data-id="${esc(e.dataId)}" data-store="${b.s}" href="${esc(b.url)}" target="_blank" rel="noopener nofollow sponsored"`;
     const fila = o => `<li><a class="offer${o.p === b.p ? ' best' : ''}" data-id="${esc(e.dataId)}" data-store="${o.s}" href="${esc(o.url)}" target="_blank" rel="noopener nofollow sponsored"><i class="dot" style="background:${col(o.s)}"></i><span class="oname">${nom(o.s)}${o.note || o.seller || CMC.cuponVivo(o) ? `<small>${esc([CMC.cuponVivo(o) && !o.p0 ? 'Cupón ' + o.cup.c : '', o.note, o.seller].filter(Boolean).join(' · '))}</small>` : ''}</span><span class="oprice">${fmt(o.p)}${o.p > b.p ? `<small>+${fmt(o.p - b.p)}</small>` : ''}</span></a></li>`;
     return `<article class="c3${e.sello ? ' elegido' : ''}"${e.anchor ? ` id="${esc(e.anchor)}"` : ''}>
