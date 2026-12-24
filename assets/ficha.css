@@ -81,6 +81,8 @@ img { display: block; max-width: 100%; }
 .tp b.gana { color: var(--verde); }
 .tp b.mas { color: var(--mas); }
 .tb { grid-area: b; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; border: 1px solid var(--borde); background: var(--papel); text-decoration: none; font-weight: 700; font-size: 15px; }
+.ml { margin: 14px 0 0; }
+.ml small { display: block; margin-top: 6px; font-size: 13px; color: var(--gris); }
 .tb:hover { border-color: var(--gris); }
 .g .tb { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .nota { margin-top: 10px; font-size: 14px; color: var(--gris); max-width: 80ch; }

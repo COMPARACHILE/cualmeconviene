@@ -28,6 +28,10 @@ TIENDAS = {
 }
 # Tiendas oficiales de cada marca (Samsung, LG, Xiaomi, Apple, HP, Nespresso, Dolce Gusto): se definen en precios.OFICIALES
 TIENDAS.update({k: (v['name'], v['color'], 'tienda') for k, v in precios.OFICIALES.items()})
+# Enlaces de afiliado de Mercado Libre: {id del equipo: enlace que entrega su "Generador de links"}. Van tal cual (el programa
+# prohíbe modificarlos o acortarlos) y sin precio: sus reglas no permiten leer el sitio de forma automática.
+# Tampoco se pueden usar en correos, así que no entran en avisos.json ni en el resumen diario.
+MERCADOLIBRE = json.load(open(os.path.join(RAIZ, 'herramientas', 'mercadolibre.json'), encoding='utf-8'))
 # Categorías: k -> (título, página de la lista, carpeta de las fichas, nombre en el menú, femenino)
 CATS = {
     'nb': ('Notebooks', 'notebooks', 'notebook', 'Notebooks', False), 'ph': ('Celulares', 'celulares', 'celular', 'Celulares', False),
@@ -633,6 +637,15 @@ def comentarios(clave, nombre):
             f'<noscript><p class="nota">Activa JavaScript para leer y escribir comentarios.</p></noscript></section>')
 
 
+def mercadolibre(x):
+    """Botón a Mercado Libre (sin precio) con el aviso de que es un enlace de afiliado."""
+    url = MERCADOLIBRE.get(x['id'])
+    if not url:
+        return ''
+    return (f'<p class="ml"><a class="tb" href="{e(url)}" target="_blank" rel="nofollow sponsored noopener" data-id="{("" if x["k"] == "nb" else "c-") + x["id"]}" data-store="ml">Ver en Mercado Libre</a>'
+            '<small>Enlace de afiliado: si compras ahí, ganamos una comisión y tú pagas lo mismo. No comparamos su precio.</small></p>')
+
+
 def pagina(x, url, fotos, hist, todos, urls, hoy_txt, hoy, mins=None):
     q, os_ = x['eq'], x['os']
     tipo, lista = CATS[x['k']][0], '/' + CATS[x['k']][1]
@@ -759,7 +772,7 @@ def pagina(x, url, fotos, hist, todos, urls, hoy_txt, hoy, mins=None):
   </div>
   <section class="bloque" aria-labelledby="t1">
     <h2 id="t1">Precio en cada tienda</h2>
-    {f'<ol class="tiendas">{filas}</ol>' if filas else '<p>Hoy no hay tiendas con stock.</p>'}
+    {f'<ol class="tiendas">{filas}</ol>' if filas else '<p>Hoy no hay tiendas con stock.</p>'}{mercadolibre(x)}
     <p class="nota">Precios revisados el {hoy_txt}. Confirma el precio final en la tienda antes de pagar.</p>
   </section>
   <section class="bloque" aria-labelledby="t2">
@@ -2280,7 +2293,9 @@ def main():
     # Tiendas oficiales de cada marca, para todas las páginas (nombre y color; ver precios.OFICIALES)
     open(os.path.join(RAIZ, 'assets', 'oficiales.js'), 'w', encoding='utf-8').write(
         '/* Generado por herramientas/fichas.py desde precios.OFICIALES: tiendas oficiales de cada marca. */\n'
-        'window.CMC_OFICIALES = ' + json.dumps(precios.OFICIALES, ensure_ascii=False, separators=(',', ':')) + ';\n')
+        'window.CMC_OFICIALES = ' + json.dumps(precios.OFICIALES, ensure_ascii=False, separators=(',', ':')) + ';\n'
+        '/* Enlaces de afiliado de Mercado Libre por equipo (herramientas/mercadolibre.json) */\n'
+        'window.CMC_ML = ' + json.dumps(MERCADOLIBRE, ensure_ascii=False, separators=(',', ':')) + ';\n')
     # Datos livianos para la portada: todas las categorías en un solo archivo (sin enlaces ni notas)
     port = []
     for x in todos:

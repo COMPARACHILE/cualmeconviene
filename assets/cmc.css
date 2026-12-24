@@ -344,6 +344,9 @@ article.c3.elegido { border: 2px solid var(--puma-y); }
 .c3-acc { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
 .c3-ir { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--puma-y); color: var(--puma-y-ink) !important; font: 700 14px/1 var(--f-body); text-decoration: none; text-align: center; }
 .c3-ir::after { content: "↗"; font-size: 13px; }
+.c3-ml { margin: 6px 0 0; font-size: 13px; }
+.c3-ml a { padding: 0 !important; border: 0; background: none; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); }
+.c3-ml small { display: block; margin-top: -8px; color: var(--ink-2, var(--ink)); opacity: .8; }
 .c3-ver { flex: none; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px/1 var(--f-body); cursor: pointer; }
 .c3-ver::after { content: " ▾"; font-size: 11px; }
 .c3-ver[aria-expanded="true"]::after { content: " ▴"; }
