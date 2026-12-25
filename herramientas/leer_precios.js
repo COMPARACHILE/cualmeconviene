@@ -30,9 +30,16 @@ const LECTORES = {
     if (!pd) return { e: 'sin producto' };
     if (!(pd.variants || []).length) return { e: 'sin stock' };  // ficha sin variantes = ya no se vende
     const sku = u.split('/').pop();
-    const v = (pd.variants || []).find(x => x.id === sku) || pd.variants[0];
+    let v = (pd.variants || []).find(x => x.id === sku) || pd.variants[0];
+    // Agotado (25-12-2026): la ficha trae isOutOfStock y el precio viejo, y la variante ya no trae isPurchaseable.
+    // Si solo se agotó ese color, vale otro con la misma capacidad (attributes.size).
+    if (pd.isOutOfStock === true) return { e: 'sin stock' };
+    if (v.isPurchaseable !== true) {
+      const cap = x => (x.attributes || {}).size;
+      v = pd.variants.find(x => x.isPurchaseable === true && cap(x) === cap(v));
+      if (!v) return { e: 'sin stock' };
+    }
     const pr = Object.fromEntries((v.prices || []).map(p => [p.type, _num((p.price || [])[0])]));
-    if (v.isPurchaseable === false) return { e: 'sin stock' };
     const cu = (v.coupons || []).find(x => x && x.code);
     if (cu) CUPONES[u] = { c: cu.code, l: cu.label || 'Cupón', v: cu.endDate, b: pr.eventPrice || pr.internetPrice || pr.normalPrice || 0 };
     else delete CUPONES[u];
