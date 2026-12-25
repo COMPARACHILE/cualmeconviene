@@ -1067,14 +1067,15 @@ fetch('/assets/portada.json', { cache: 'no-cache' }).then(r => r.json()).catch((
                 ac: e => `aire acondicionado climatizacion ${e.raw.tipo === 'portatil' ? 'portatil' : 'split muro'} ${e.raw.inv ? 'inverter' : ''} ${e.raw.calor ? 'frio calor calefaccion' : ''} ${e.raw.btu} btu ${e.raw.model || ''}`,
                 ck: e => `${e.raw.tipo === 'cocina' ? 'cocina con horno' : 'encimera empotrable'} ${e.raw.comb === 'induccion' ? 'induccion' : e.raw.comb === 'vitro' ? 'vitroceramica' : 'gas'} ${e.raw.q || ''} quemadores ${e.raw.model || ''}`,
                 co: e => `colchon colchones cama ${{ '1.5': '1.5 plaza plaza y media 105', '2': '2 plazas dos plazas matrimonial 150', K: 'king 180' }[e.raw.tam]} ${e.raw.tipo === 'espuma' ? 'espuma' : 'resortes'} ${e.raw.sistema || ''} ${e.raw.model || ''}`,
-                hm: e => `${{ horno: 'horno empotrable empotrado', mesa: 'horno electrico de mesa', microondas: 'microondas micro ondas' }[e.raw.tipo]} ${e.raw.l || ''} litros ${e.raw.model || ''}` };
+                hm: e => `${{ horno: 'horno empotrable empotrado', mesa: 'horno electrico de mesa', microondas: 'microondas micro ondas' }[e.raw.tipo]} ${e.raw.l || ''} litros ${e.raw.model || ''}`,
+                pf: e => `perfume perfumes colonia fragancia ${{ h: 'hombre', m: 'mujer', u: 'unisex' }[e.raw.gen] || ''} ${e.raw.fam || ''} ${e.raw.arabe ? 'arabe' : ''} ${e.raw.model || ''}` };
   TODO.forEach(e => { e.hay = norm([e.nombre, e.marca, e.spec, PAL[e.k](e)].join(' ')); e.flat = e.hay.replace(/\s+/g, ''); });
   const busca = q => { const ts = norm(q).split(/\s+/).filter(Boolean); return TODO.filter(e => ts.every(t => e.hay.includes(t) || e.flat.includes(t))).sort((a, b) => a.best.p - b.best.p); };
   const q = $('q'), sug = $('sug');
   let idx = -1;
   const cierra = () => { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); idx = -1; };
   const destino = (txt, l) => {
-    const c = { nb: 0, ph: 0, tb: 0, tv: 0, cs: 0, lv: 0, as: 0, bt: 0, cf: 0, fr: 0, ac: 0, ck: 0, hm: 0 }; l.forEach(e => { c[e.k]++; });
+    const c = { nb: 0, ph: 0, tb: 0, tv: 0, cs: 0, lv: 0, as: 0, bt: 0, cf: 0, fr: 0, ac: 0, ck: 0, hm: 0, co: 0, pf: 0 }; l.forEach(e => { c[e.k]++; });
     const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
     return { nb: '/notebooks?q=', ph: '/celulares?q=', tb: '/tablets?q=', tv: '/televisores?q=', cs: '/consolas?q=', lv: '/lavadoras?q=', as: '/aspiradoras?q=', bt: '/batidoras?q=', cf: '/cafeteras?q=', fr: '/freidoras-de-aire?q=', ac: '/aires-acondicionados?q=', ck: '/cocinas-y-encimeras?q=', hm: '/hornos-y-microondas?q=', co: '/colchones?q=', pf: '/perfumes?q=' }[k] + encodeURIComponent(txt);
   };
