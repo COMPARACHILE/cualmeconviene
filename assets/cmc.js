@@ -293,3 +293,15 @@
   try { if (Date.now() - (+localStorage.getItem('cmc-fb') || 0) < 2592e6) btn.querySelector('.t').remove(); } catch (_) {}
 })();
 
+/* ---------- El puma que acompaña al cursor (puma-cursor.js) ----------
+   Se carga solo, al final, cuando la página ya está lista. Si cambia ese archivo, subir también el número de ?v=. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData) return;
+  const cargar = () => {
+    const s = document.createElement('script');
+    s.src = '/assets/puma-cursor.js?v=20261225';
+    document.head.append(s);
+  };
+  const luego = () => ('requestIdleCallback' in window ? requestIdleCallback(cargar, { timeout: 2500 }) : setTimeout(cargar, 800));
+  if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
+})();
