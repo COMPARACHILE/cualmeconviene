@@ -571,7 +571,7 @@ body.hasTray { padding-bottom: 96px; }
     <section class="results" id="compara" aria-live="polite">
       <div class="bar">
         <p class="count" id="count"></p>
-        <label class="sortBox">Ordenar por <select id="sortF"><option value="pasc" selected>Menor precio</option><option value="pdesc">Mayor precio</option><option value="val">Menor precio por 100 ml</option><option value="ahorro">Mayor ahorro entre tiendas</option></select></label>
+        <label class="sortBox">Ordenar por <select id="sortF"><option value="tiendas" selected>En más tiendas</option><option value="pasc">Menor precio</option><option value="pdesc">Mayor precio</option><option value="val">Menor precio por 100 ml</option><option value="ahorro">Mayor ahorro entre tiendas</option></select></label>
       </div>
       <p class="astnote"><b>*</b> Precio pagando con la tarjeta de la tienda. Sin ese medio de pago puede ser más alto. Solo mostramos productos sueltos (sin packs ni sets) y ocultamos las tiendas que no tienen stock. En el maquillaje el precio es el del tono que abre el enlace.</p>
       <div id="list" class="grid"></div>
@@ -676,7 +676,7 @@ const USO = { g: p => p.para.includes('g'), s: p => p.para.includes('s'), e: p =
   fps50: p => p.fps >= 50, color: p => !!p.col, barato: p => pr(p) <= 10000, farmacia: p => FARMACIAS.has(bestOf(p).s) };
 /* Los filtros de piel se suman entre sí (grasa o seca); los demás se exigen todos */
 const PIEL = new Set(['g', 's', 'e', 'm', 'a', 'n']);
-const ORDEN = { ahorro: (a, b) => ahorro(b) - ahorro(a) };
+const ORDEN = { tiendas: (a, b) => b.offers.length - a.offers.length || ahorro(b) - ahorro(a), ahorro: (a, b) => ahorro(b) - ahorro(a) };
 function specLine(p) { return [TIPO1[p.tipo], p.tam, p.fps ? 'FPS ' + p.fps : '', p.dato].filter(Boolean).join(' · '); }
 function tags(p) { const t = p.para.map(k => `<span class="g4">${PARA[k]}</span>`); if (p.col) t.push('<span class="g4">Con color</span>'); if (p.tonos) t.push('<span class="g4">Varios tonos</span>'); return t; }
 const PMLMAX = {};
@@ -736,7 +736,7 @@ const GUIA = [
   ] }
 ];
 
-const st = { q: '', min: 0, max: PMAX, uses: new Set(), tipos: new Set(), marcas: new Set(), sort: 'pasc' };
+const st = { q: '', min: 0, max: PMAX, uses: new Set(), tipos: new Set(), marcas: new Set(), sort: 'tiendas' };
 let limit = 24;
 const cmp = [];
 
