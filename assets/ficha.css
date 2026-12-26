@@ -403,3 +403,19 @@ img { display: block; max-width: 100%; }
 .bloque > p:not(.nota) { max-width: 70ch; }
 .gPie { margin: 8px 0 0; font-size: 14px; color: var(--gris); max-width: 80ch; }
 .gPie a { color: var(--verde); font-weight: 700; }
+
+/* "¿Te conviene?" (herramientas/consejo.py) */
+.cjP { font-size: 17px; line-height: 1.55; }
+.cjs { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 720px) { .cjs { grid-template-columns: 1fr 1fr; } }
+.cj { background: var(--blanco); border: 1px solid var(--borde); border-radius: 18px; padding: 14px 18px 16px; }
+.cj h3, .cjH { font-size: 1.05rem; margin-top: 0; }
+.cj ul, .cjR { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.cj li, .cjR li { position: relative; padding-left: 24px; line-height: 1.45; }
+.cj li::before, .cjR li::before { position: absolute; left: 0; font-weight: 800; }
+.cj-si li::before { content: "✓"; color: var(--verde); }
+.cj-ojo li::before { content: "!"; left: 5px; color: var(--mas); }
+.cjH { margin-top: 20px; }
+.cjR { max-width: 76ch; }
+.cjR li::before { content: "›"; left: 4px; color: var(--accent); }
+.cjR a { color: var(--accent); font-weight: 700; }

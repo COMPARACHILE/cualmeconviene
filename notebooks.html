@@ -1521,7 +1521,7 @@ showView('ofertas');
 /* Enlaces directos desde la portada o Instagram:
    ?ver=<id> un equipo · ?q=texto · ?uso=juegos|estudio|diseno|prog · ?cat=g1..g4|gen|port · ?marca=Lenovo · ?hasta=500000 */
 function enlaceDirecto() {
-  const u = new URLSearchParams(location.search);
+  const u = new URLSearchParams(location.search || location.hash.slice(1)); // #ver=<id> desde las fichas
   const ver = u.get('ver'), q = u.get('q'), uso = u.get('uso'), cat = u.get('cat'), marca = u.get('marca');
   const hasta = Math.round((+u.get('hasta') || 0) / 10000) * 10000;
   if (ver) { const n = NOTEBOOKS.find(x => x.id === ver); if (n) openModel(n.name); else showView('elige'); }
