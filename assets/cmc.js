@@ -305,3 +305,10 @@
   const luego = () => ('requestIdleCallback' in window ? requestIdleCallback(cargar, { timeout: 2500 }) : setTimeout(cargar, 800));
   if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
 })();
+
+/* ---------- Suscribirse con el correo (suscribe.js) ---------- Si cambia ese archivo, subir también el número de ?v=. */
+(() => {
+  const s = document.createElement('script');
+  s.src = '/assets/suscribe.js?v=20261226';
+  document.head.append(s);
+})();

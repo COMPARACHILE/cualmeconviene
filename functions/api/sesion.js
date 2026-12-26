@@ -46,6 +46,11 @@ export async function onRequestPost({ request, env }) {
   const correo = String(g.email).toLowerCase().slice(0, 254);
   const nombre = nombreVisible(g), foto = fotoSegura(g.picture);
   let u = await env.DB.prepare('SELECT * FROM usuarios WHERE google = ?1').bind(String(g.sub)).first();
+  if (!u) {
+    // Se había suscrito solo con su correo (suscribir.js): Google confirma que es suyo, así que se une a esta cuenta
+    await env.DB.prepare('UPDATE usuarios SET google = ?1 WHERE google = ?2').bind(String(g.sub), 'correo:' + correo).run();
+    u = await env.DB.prepare('SELECT * FROM usuarios WHERE google = ?1').bind(String(g.sub)).first();
+  }
   let nuevo = false;
   if (u) {
     await env.DB.prepare('UPDATE usuarios SET correo = ?2, nombre = ?3, foto = ?4, ultimo = ?5 WHERE id = ?1')

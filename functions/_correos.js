@@ -138,3 +138,25 @@ export function correoResumen({ sitio, persona, correo, items, baja, dia }) {
     texto: texto(titulo, items, sitio, baja),
   };
 }
+
+// Confirmar el correo de quien se suscribe sin cuenta de Google (functions/api/suscribir.js)
+export function correoConfirmar({ sitio, correo, enlace, equipo, resumen }) {
+  const que = [equipo && `avisarte si baja de precio ${equipo}`, resumen && 'enviarte las mayores bajadas de precio, solo los días que haya'].filter(Boolean).join(' y ');
+  const asunto = 'Confirma tu correo para recibir los avisos';
+  return {
+    asunto,
+    html: `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${asunto}</title></head>
+<body style="margin:0;padding:0;background:#F3F5FA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F5FA"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DCE1EE;border-radius:18px;overflow:hidden">
+<tr><td style="background:#0F2A3A;padding:16px 22px;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:19px;color:#FFD84D"><img src="${esc(sitio)}/assets/puma-icono-96.png" width="32" height="32" alt="" style="vertical-align:middle;border-radius:50%;margin-right:8px">¿Cuál me conviene?</td></tr>
+<tr><td style="padding:24px 22px;font-family:Arial,Helvetica,sans-serif;color:#10152B">
+<h1 style="margin:0;font-size:22px;line-height:1.25">Falta un toque para activar tus avisos</h1>
+<p style="margin:10px 0 18px;font-size:16px;line-height:1.5;color:#566082">Nos pediste ${esc(que)}. Confirma que este correo es tuyo:</p>
+<a href="${esc(enlace)}" style="display:inline-block;background:#FFD84D;color:#2A2100;font-weight:700;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:12px">Confirmar mi correo</a>
+<p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#566082">El enlace dura 7 días. Si no fuiste tú, ignora este mensaje: no te escribiremos más.</p>
+</td></tr>
+<tr><td style="padding:14px 22px;background:#ECEFF7;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#566082">Enviado a ${esc(correo)} porque alguien escribió este correo en cualmeconviene.cl. Adictos Digitales · Chile</td></tr>
+</table></td></tr></table></body></html>`,
+    texto: `Nos pediste ${que}.\n\nConfirma que este correo es tuyo:\n${enlace}\n\nEl enlace dura 7 días. Si no fuiste tú, ignora este mensaje: no te escribiremos más.\n\n¿Cuál me conviene? · cualmeconviene.cl\n`,
+  };
+}

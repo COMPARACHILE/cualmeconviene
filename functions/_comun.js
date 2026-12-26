@@ -77,6 +77,9 @@ const TABLAS = [
     asunto TEXT NOT NULL, html TEXT NOT NULL, texto TEXT NOT NULL, baja TEXT NOT NULL DEFAULT '',
     creado TEXT NOT NULL, enviado TEXT NOT NULL DEFAULT '', intentos INTEGER NOT NULL DEFAULT 0, error TEXT NOT NULL DEFAULT '')`,
   'CREATE INDEX IF NOT EXISTS correos_pendientes ON correos (enviado, id)',
+  // Correos por confirmar (suscribir.js): solo para limitar los envíos; se borran al día siguiente
+  `CREATE TABLE IF NOT EXISTS confirmaciones (
+    correo TEXT NOT NULL, dia TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (correo, dia))`,
   'CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)',
 ];
 let preparada = false;

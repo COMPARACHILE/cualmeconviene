@@ -122,6 +122,12 @@
       <h2 id="cmcDlgT">${esc(titulo)}</h2><p>${texto}</p><div class="gBtn"></div><p class="loginErr" aria-live="polite"></p>
       <p class="dlgPriv">Solo recibimos tu nombre, foto y correo de Google. Tu correo no se publica ni se comparte. <a href="/#privacidad">Privacidad</a></p>`;
     despuesDeIngresar = luego;
+    // Primero el correo (sin cuenta); Google queda como segunda opción
+    if (window.cmcFormCorreo) {
+      const g = $('.gBtn', inn), o = document.createElement('p');
+      o.className = 'dlgO'; o.textContent = 'o con tu cuenta de Google';
+      g.before(window.cmcFormCorreo({ p: CLAVE, f: 'ficha', boton: 'Avísame', listo: () => { o.remove(); g.remove(); $('.dlgPriv', inn).remove(); } }), o);
+    }
     if (!d.open) d.showModal();
     botonGoogle($('.gBtn', inn));
   }
@@ -178,7 +184,7 @@
       mensajeAviso('');
       if (!S.usuario) {
         pedirIngreso(sinStock() ? 'Te avisamos cuando vuelva' : 'Te avisamos si baja de precio',
-          `Inicia sesión con Google y te escribiremos ${sinStock() ? 'cuando el' : 'si el'} <b>${esc(NOMBRE)}</b> ${sinStock() ? 'vuelva a tener stock' : 'baja de precio'}. Solo por este equipo.`,
+          `Deja tu correo y te escribiremos ${sinStock() ? 'cuando el' : 'si el'} <b>${esc(NOMBRE)}</b> ${sinStock() ? 'vuelva a tener stock' : 'baja de precio'}. Solo por este equipo.`,
           async () => {
             try {
               const a = S.aviso || await seguir();

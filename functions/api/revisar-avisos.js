@@ -113,6 +113,7 @@ async function revisar(env, request, forzar) {
   // 3) Limpieza: correos enviados hace más de 30 días y contadores viejos
   cambios.push(env.DB.prepare("DELETE FROM correos WHERE enviado != '' AND creado < ?1").bind(new Date(Date.now() - 30 * 864e5).toISOString()));
   cambios.push(env.DB.prepare("DELETE FROM ajustes WHERE clave LIKE 'enviados:%' AND clave < ?1").bind('enviados:' + hoyChile(new Date(Date.now() - 14 * 864e5))));
+  cambios.push(env.DB.prepare('DELETE FROM confirmaciones WHERE dia < ?1').bind(dia));
   cambios.push(ajuste(env, 'revision_hora', t));
   await enLotes(env, [...cambios, ...cola]);
   return { avisos: porPersona.size, resumenes, bajadas_del_dia: bajadas.length };

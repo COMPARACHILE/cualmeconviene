@@ -206,6 +206,15 @@ img { display: block; max-width: 100%; }
 .dlgPriv a { color: var(--accent); }
 .dlgX { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--gris); font-size: 26px; line-height: 1; cursor: pointer; }
 .dlgX:hover { background: var(--surface-2); color: var(--tinta); }
+.dlgIn .susF { text-align: left; }
+.dlgIn .susF .susL, .dlgIn .susC { color: var(--tinta); }
+.dlgIn .susFila input { border-color: var(--borde); }
+.dlgIn .susF .susP { color: var(--gris); }
+.dlgIn .susF .susP a { color: var(--accent); }
+.dlgIn .susF .susM { color: var(--mas); }
+.dlgIn .susOk h2, .dlgIn .susOk b { color: var(--tinta); }
+.dlgIn .susOk p { color: var(--gris); }
+.dlgIn .dlgO { margin: 16px 0 10px; font-size: 14px; }
 .gBtn { display: flex; justify-content: center; min-height: 44px; align-items: center; }
 .gCarga { font-size: 14px; color: var(--gris); }
 .loginErr { color: var(--mas); font-size: 14px; margin-top: 8px; }

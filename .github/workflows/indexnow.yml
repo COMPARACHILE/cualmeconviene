@@ -1,0 +1,27 @@
+# Avisa cada día a Bing, Yandex y otros buscadores (IndexNow) qué páginas cambiaron, para que las lean antes.
+# Google no usa IndexNow: para Google sirven sitemap.xml y Search Console.
+# La clave es pública: es el archivo 08bf2be6ada167921a20e2b9bbf9152c.txt de la raíz y solo prueba que el sitio es nuestro.
+name: Avisar a buscadores
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 15 * * *'   # 12:40 de Chile (verano), después de la revisión de precios
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - name: Enviar las páginas que cambiaron en el último día
+        run: |
+          git log --since='25 hours ago' --name-only --pretty=format: -- '*.html' | sort -u | grep -vE '^(404|panel|mi-cuenta)\.html$|^(herramientas|resultados)' > cambios.txt || true
+          while read -r f; do [ -f "$f" ] && echo "$f"; done < cambios.txt \
+            | sed -E 's#(^|/)index\.html$#\1#; s#\.html$##; s#^#https://cualmeconviene.cl/#' > urls.txt
+          echo "Páginas: $(wc -l < urls.txt)"
+          [ -s urls.txt ] || exit 0
+          jq -Rn '{host: "cualmeconviene.cl", key: "08bf2be6ada167921a20e2b9bbf9152c", keyLocation: "https://cualmeconviene.cl/08bf2be6ada167921a20e2b9bbf9152c.txt", urlList: [inputs]}' < urls.txt > envio.json
+          curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data-binary @envio.json -w '\nRespuesta %{http_code}\n'
