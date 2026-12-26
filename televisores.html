@@ -943,7 +943,7 @@ renderPick(); render(); renderTray();
 /* Enlaces directos desde la portada o Instagram:
    ?ver=<id> un equipo · ?q=texto · ?tam=s|m|l|xl|xxl · ?marca=Samsung · ?panel=OLED · ?uso=juegos|premium|k4|gtv */
 function enlaceDirecto() {
-  const u = new URLSearchParams(location.search);
+  const u = new URLSearchParams(location.search || location.hash.slice(1)); // #ver=<id> desde las fichas
   const ver = u.get('ver'), q = u.get('q'), tam = u.get('tam'), marca = u.get('marca'), panel = u.get('panel'), uso = u.get('uso');
   if (ver && PHONES.some(p => p.id === ver)) { openPhone(ver); return; }
   if (!q && !tam && !marca && !panel && !uso) return;

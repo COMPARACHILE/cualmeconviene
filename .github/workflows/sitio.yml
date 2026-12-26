@@ -30,6 +30,7 @@ on:
       - 'herramientas/fotos.json'
       - 'herramientas/fotos.py'
       - 'herramientas/fichas.py'
+      - 'herramientas/consejo.py'
       - 'herramientas/precios.py'
       - 'herramientas/mercadolibre.json'
       - 'herramientas/versiones.py'

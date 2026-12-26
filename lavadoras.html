@@ -880,7 +880,7 @@ render(); renderTray();
 
 /* Enlaces directos desde la portada o Instagram: ?ver=<id> · ?q=texto · ?tipo=… · ?marca=… · ?uso=… */
 function enlaceDirecto() {
-  const u = new URLSearchParams(location.search);
+  const u = new URLSearchParams(location.search || location.hash.slice(1)); // #ver=<id> desde las fichas
   const ver = u.get('ver'), q = u.get('q'), marca = u.get('marca'), uso = u.get('uso'), tipo = u.get('tipo');
   if (ver && PHONES.some(p => p.id === ver)) { openPhone(ver); return; }
   if (!q && !marca && !uso && !tipo) return;

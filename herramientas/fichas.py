@@ -16,6 +16,7 @@ import datetime, hashlib, html, json, os, re, statistics, subprocess, sys, unico
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import precios  # noqa: E402
+import consejo  # noqa: E402
 
 SITIO = 'https://cualmeconviene.cl'
 SLUGS = os.path.join(RAIZ, 'herramientas', 'fichas.json')
@@ -791,6 +792,7 @@ def pagina(x, url, fotos, hist, todos, urls, hoy_txt, hoy, mins=None):
     {f'<ol class="tiendas">{filas}</ol>' if filas else '<p>Hoy no hay tiendas con stock.</p>'}{mercadolibre(x)}
     <p class="nota">Precios revisados el {hoy_txt}. Confirma el precio final en la tienda antes de pagar.</p>
   </section>
+  {consejo.html_consejo(sys.modules[__name__], x, todos, urls)}
   <section class="bloque" aria-labelledby="t2">
     <h2 id="t2">Historial del precio más bajo</h2>
     {svg}
@@ -799,7 +801,7 @@ def pagina(x, url, fotos, hist, todos, urls, hoy_txt, hoy, mins=None):
   <section class="bloque" aria-labelledby="t3">
     <h2 id="t3">Características</h2>
     <dl class="tec">{tabla_tecnica(x)}</dl>
-    <p class="nota"><a href="{lista}?ver={e(x['id'])}">{'Compararla con otras' if CATS[x['k']][4] else 'Compararlo con otros'} {tipo.lower()} en el comparador</a></p>
+    <p class="nota"><a href="{lista}#ver={e(x['id'])}">{'Compararla con otras' if CATS[x['k']][4] else 'Compararlo con otros'} {tipo.lower()} en el comparador</a></p>
   </section>
   {comentarios(url.lstrip('/'), nombre)}
   {f'<section class="bloque" aria-labelledby="t4"><h2 id="t4">Otros que te pueden convenir</h2><div class="pars">{parecidos}</div></section>' if parecidos else ''}

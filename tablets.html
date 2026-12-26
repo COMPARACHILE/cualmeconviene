@@ -887,7 +887,7 @@ renderPick(); render(); renderBench(); renderTray();
 /* Enlaces directos desde la portada o Instagram:
    ?ver=<id> un equipo · ?q=texto · ?gama=entrada|media|alta|ref · ?marca=Apple */
 function enlaceDirecto() {
-  const u = new URLSearchParams(location.search);
+  const u = new URLSearchParams(location.search || location.hash.slice(1)); // #ver=<id> desde las fichas
   const ver = u.get('ver'), q = u.get('q'), gama = u.get('gama'), marca = u.get('marca');
   if (ver && PHONES.some(p => p.id === ver)) { openPhone(ver); return; }
   if (!q && !gama && !marca) return;
