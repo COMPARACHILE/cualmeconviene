@@ -1,8 +1,8 @@
 # ¿Cuál me conviene?
 
-> Comparador de precios independiente de Chile (cualmeconviene.cl). Revisa cada día el precio del mismo equipo en 24 tiendas y operadoras chilenas, guarda su historial y muestra dónde está más barato hoy. No vende equipos: enlaza a la tienda. Precios en pesos chilenos (CLP), revisados el 25-12-2026.
+> Comparador de precios independiente de Chile (cualmeconviene.cl). Revisa cada día el precio del mismo equipo en 24 tiendas y operadoras chilenas, guarda su historial y muestra dónde está más barato hoy. No vende equipos: enlaza a la tienda. Precios en pesos chilenos (CLP), revisados el 26-12-2026.
 
-Cubre 1570 equipos con precio hoy: tecnología (notebooks, celulares, tablets, televisores, consolas) y hogar (lavadoras, aires acondicionados, cocinas, hornos, freidoras de aire, aspiradoras, cafeteras, batidoras, colchones).
+Cubre 1578 equipos con precio hoy: tecnología (notebooks, celulares, tablets, televisores, consolas) y hogar (lavadoras, aires acondicionados, cocinas, hornos, freidoras de aire, aspiradoras, cafeteras, batidoras, colchones).
 
 Tiendas revisadas: Apple Store, Claro, Croxatto (web de la marca), Cruz Verde, Dolce Gusto, Easy, Entel, Falabella, Farmacias Ahumada, Movistar, Nespresso, PCFactory, Paris, Ripley, Salcobrand, Sodimac, Tienda HP, Tienda ISDIN, Tienda LG, Tienda Petrizzio, Tienda Samsung, Tienda Sindelen, Tienda Xiaomi, WOM.
 
@@ -16,10 +16,10 @@ Tiendas revisadas: Apple Store, Claro, Croxatto (web de la marca), Cruz Verde, D
 
 ## Categorías
 
-- [Notebooks](https://cualmeconviene.cl/notebooks): 142 equipos con precio hoy
+- [Notebooks](https://cualmeconviene.cl/notebooks): 152 equipos con precio hoy
 - [Celulares](https://cualmeconviene.cl/celulares): 167 equipos con precio hoy
 - [Tablets](https://cualmeconviene.cl/tablets): 40 equipos con precio hoy
-- [Televisores](https://cualmeconviene.cl/televisores): 155 equipos con precio hoy
+- [Televisores](https://cualmeconviene.cl/televisores): 154 equipos con precio hoy
 - [Consolas](https://cualmeconviene.cl/consolas): 9 equipos con precio hoy
 - [Lavadoras y secadoras](https://cualmeconviene.cl/lavadoras): 59 equipos con precio hoy
 - [Aspiradoras](https://cualmeconviene.cl/aspiradoras): 60 equipos con precio hoy
@@ -30,7 +30,7 @@ Tiendas revisadas: Apple Store, Claro, Croxatto (web de la marca), Cruz Verde, D
 - [Cocinas y encimeras](https://cualmeconviene.cl/cocinas-y-encimeras): 107 equipos con precio hoy
 - [Hornos y microondas](https://cualmeconviene.cl/hornos-y-microondas): 100 equipos con precio hoy
 - [Colchones](https://cualmeconviene.cl/colchones): 143 equipos con precio hoy
-- [Perfumes](https://cualmeconviene.cl/perfumes): 75 equipos con precio hoy
+- [Perfumes](https://cualmeconviene.cl/perfumes): 74 equipos con precio hoy
 - [Dermocosmética](https://cualmeconviene.cl/dermocosmetica): 334 equipos con precio hoy
 
 ## Guías de compra (se actualizan cada día con los precios del día)

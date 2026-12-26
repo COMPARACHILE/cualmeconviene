@@ -1,4 +1,4 @@
-Fotos nuevas: 8 · con error: 25 · total en la carpeta: 1765
+Fotos nuevas: 7 · con error: 18 · total en la carpeta: 1772
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -13,22 +13,14 @@ ERROR	pf51	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attach
 ERROR	pf52	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8341/MPM10000598397/full_image-1
 ERROR	pf61	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/9965/MPM10001962570/full_image-1.jpeg
 ERROR	pf62	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/7275/MPM10002094066/full_image-1.jpeg
-ERROR	pf65	HTTP Error 400: Bad Request	https://rimage.ripley.cl/home.ripley/Attachment/MKP/7369/MPM10002735704/full_image-1.png
+ok	pf65	19 KB	cl-dam-resizer.ecomm.cencosud.com
 ERROR	pf66	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000412788143/full_image-2000412788143
-ERROR	pf68	HTTP Error 403: Forbidden	https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/prd-cl/product-medias/9d225862-994b-482a-94c4-dfe4f0e3efed/MK66X3FTOB/MK66X3FTOB-1/1767024007756-MK66X3FTOB-1-1.png
+ok	pf68	8 KB	cl-cenco-pim-resizer.ecomm.cencosud.com
 ERROR	pf69	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8100/MPM10003435582/full_image-1
 ERROR	pf71	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406498812/full_image-2000406498812
 ERROR	pf75	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000401991028/full_image-2000401991028
-ERROR	dc32	HTTP Error 403: Forbidden	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/cl/paris/306704999/variant/68f27160a010ca7064f42a61/images/2c3a045b-4cae-4bec-80ac-3cd15e738478/306704999-0000-001.jpg
-ERROR	dc69	HTTP Error 403: Forbidden	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/cl/paris/226686999/variant/6871307db5c2ea1d98e15352/images/51b3b426-6c43-468c-a54e-79cfedd830ec/226686999-0000-001.jpg
-ERROR	dc82	HTTP Error 400: Bad Request	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/cl/paris/442703999/variant/69c51ce41958e51a4cecd031/images/4d2c63b3-1916-44cd-aff7-8c7b1af65f04/442703999-0000-001.jpg
-ERROR	dc315	HTTP Error 403: Forbidden	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/paris/703458999/variant/images/aa319443-f3f5-4410-8439-8e51e87b9e22/703458999-0000-001.jpg
-ERROR	dc326	HTTP Error 400: Bad Request	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/paris/728677999/variant/images/cc6b8e03-d44e-443a-b25e-361bb6852ae5/728677999-0000-001.jpg
-ok	dc327	4 KB	petrizzio.cl
-ok	dc328	6 KB	petrizzio.cl
-ok	dc329	7 KB	petrizzio.cl
-ok	dc330	10 KB	petrizzio.cl
-ok	dc331	7 KB	petrizzio.cl
-ok	dc332	3 KB	petrizzio.cl
-ok	dc333	6 KB	petrizzio.cl
-ok	dc334	11 KB	petrizzio.cl
+ok	dc32	5 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	dc69	8 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	dc82	14 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	dc315	1 KB	cl-dam-resizer.ecomm.cencosud.com
+ok	dc326	5 KB	cl-dam-resizer.ecomm.cencosud.com
