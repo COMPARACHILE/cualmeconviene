@@ -18,10 +18,18 @@ jobs:
           fetch-depth: 200
       - name: Enviar las páginas que cambiaron en el último día
         run: |
+          export LC_ALL=C
           git log --since='25 hours ago' --name-only --pretty=format: -- '*.html' | sort -u | grep -vE '^(404|panel|mi-cuenta)\.html$|^(herramientas|resultados)' > cambios.txt || true
           while read -r f; do [ -f "$f" ] && echo "$f"; done < cambios.txt \
-            | sed -E 's#(^|/)index\.html$#\1#; s#\.html$##; s#^#https://cualmeconviene.cl/#' > urls.txt
+            | sed -E 's#(^|/)index\.html$#\1#; s#\.html$##; s#^#https://cualmeconviene.cl/#' | sort -u > cambiadas.txt
+          # Solo las que están en el mapa del sitio
+          grep -oE '<loc>[^<]+' sitemap.xml | sed 's#<loc>##' | sort -u | comm -12 cambiadas.txt - > urls.txt
           echo "Páginas: $(wc -l < urls.txt)"
           [ -s urls.txt ] || exit 0
           jq -Rn '{host: "cualmeconviene.cl", key: "08bf2be6ada167921a20e2b9bbf9152c", keyLocation: "https://cualmeconviene.cl/08bf2be6ada167921a20e2b9bbf9152c.txt", urlList: [inputs]}' < urls.txt > envio.json
-          curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data-binary @envio.json -w '\nRespuesta %{http_code}\n'
+          for sitio in api.indexnow.org www.bing.com; do
+            r=$(curl -sS -o respuesta.txt -w '%{http_code}' -X POST "https://$sitio/indexnow" -H 'Content-Type: application/json; charset=utf-8' --data-binary @envio.json || true)
+            echo "$sitio respondió $r: $(head -c 300 respuesta.txt 2>/dev/null)"
+            case "$r" in 200|202) exit 0;; esac
+          done
+          exit 1
