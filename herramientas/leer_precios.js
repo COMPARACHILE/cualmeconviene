@@ -104,6 +104,8 @@ const LECTORES = {
   },
   // Tiendas oficiales de cada marca (26-10-2026): precio público de la ficha, sin tarjeta
   samsung: (h, u) => _samsung(h, u), lg: h => _oficial(h), hp: h => _oficial(h), nespresso: h => _oficial(h), sindelen: h => _oficial(h), croxatto: h => _croxatto(h), dolcegusto: h => _oficial(h),
+  // Dermocosmética (26-12-2026). Ahumada: el JSON-LD trae el precio de cualquier día; el de "Todos los miércoles" no se usa.
+  ahumada: h => _oficial(h), cruzverde: h => _oficial(h), petrizzio: h => _oficial(h), salcobrand: h => _salcobrand(h), isdin: h => _isdin(h),
   apple: (h, u) => _apple(h, u),
   movistar(h) {
     if (/schema.org\/OutOfStock/.test(h)) return { e: 'sin stock' };
@@ -132,6 +134,27 @@ function _croxatto(h) {
     if (o.priceCurrency === 'CLP' && _precio(o.price) > 1000) return { p: _precio(o.price), c: 0, n: 'Envío desde España e impuestos incluidos' };
   }
   return { e: 'sin precio' };
+}
+/* Salcobrand: el JSON-LD trae la oferta como un nodo aparte del @graph ("@type":"Offer") con el precio de internet.
+   Los <meta> traen el "precio farmacia", que es más alto: no sirven. */
+function _salcobrand(h) {
+  for (const m of h.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+    let d; try { d = JSON.parse(m[1]); } catch (e) { continue; }
+    const o = (d['@graph'] || []).find(x => x['@type'] === 'Offer' && _precio(x.price) > 500);
+    if (!o) continue;
+    if (_agotado(o.availability)) return { e: 'sin stock' };
+    const p = _precio(o.price), l = Math.max(0, ...[].concat(o.priceSpecification || []).map(x => _precio(x.price) || 0));
+    return { p, c: 0, ...(l > p ? { l } : {}) };
+  }
+  return { e: 'sin precio' };
+}
+/* ISDIN (isdin.com/cl): el precio y el stock vienen en los datos de la ficha (el primer bloque es el producto abierto) */
+function _isdin(h0) {
+  const h = h0.replace(/\\"/g, '"');
+  const m = h.match(/"price":\{"beforeDiscountAmount":(\d+),"finalAmount":(\d+)\},"stockDetails":"([^"]*)"/);
+  if (!m) return { e: 'sin precio' };
+  if (m[3] !== 'available') return { e: 'sin stock' };
+  return { p: +m[2], c: 0, ...(+m[1] > +m[2] ? { l: +m[1] } : {}) };
 }
 /* Ficha de tienda oficial: 1) JSON-LD (offers), 2) meta product:price:amount, 3) "price"/"inStock" (Nespresso) */
 function _oficial(h) {
@@ -305,7 +328,7 @@ async function publicados(tienda, rutas) {
   const hojas = [['notebooks.html', 'const NOTEBOOKS = ', '\n];'], ['celulares.html', 'const PHONES = ', ';\n'],
     ['tablets.html', 'const EQUIPOS = ', ';\n'], ['televisores.html', 'const EQUIPOS = ', ';\n'], ['consolas.html', 'const EQUIPOS = ', ';\n'],
     ['lavadoras.html', 'const EQUIPOS = ', ';\n'], ['aspiradoras.html', 'const EQUIPOS = ', ';\n'], ['batidoras.html', 'const EQUIPOS = ', ';\n'], ['freidoras-de-aire.html', 'const EQUIPOS = ', ';\n'], ['cafeteras.html', 'const EQUIPOS = ', ';\n'],
-    ['aires-acondicionados.html', 'const EQUIPOS = ', ';\n'], ['cocinas-y-encimeras.html', 'const EQUIPOS = ', ';\n'], ['hornos-y-microondas.html', 'const EQUIPOS = ', ';\n'], ['colchones.html', 'const EQUIPOS = ', ';\n'], ['perfumes.html', 'const EQUIPOS = ', ';\n']];
+    ['aires-acondicionados.html', 'const EQUIPOS = ', ';\n'], ['cocinas-y-encimeras.html', 'const EQUIPOS = ', ';\n'], ['hornos-y-microondas.html', 'const EQUIPOS = ', ';\n'], ['colchones.html', 'const EQUIPOS = ', ';\n'], ['perfumes.html', 'const EQUIPOS = ', ';\n'], ['dermocosmetica.html', 'const EQUIPOS = ', ';\n']];
   const pos = new Map(rutas.map((u, i) => [u, i])), exp = rutas.map(() => null);
   for (const [f, a, b] of hojas) {
     const t = await (await fetch(_GH + f, { cache: 'no-store' })).text();

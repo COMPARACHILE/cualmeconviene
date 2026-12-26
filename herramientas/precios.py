@@ -34,7 +34,9 @@ PORTADAS = {'falabella': 'https://www.falabella.com/falabella-cl', 'paris': 'htt
             'samsung': 'https://www.samsung.com/cl/', 'lg': 'https://www.lg.com/cl/', 'xiaomi': 'https://www.mi.com/cl/',
             'apple': 'https://www.apple.com/cl/shop', 'hp': 'https://www.hp.com/cl-es/shop/', 'nespresso': 'https://www.nespresso.com/cl/es',
             'dolcegusto': 'https://www.dolce-gusto.cl/', 'sodimac': 'https://www.sodimac.cl/sodimac-cl', 'easy': 'https://www.easy.cl/', 'sindelen': 'https://www.sindelen.cl/',
-            'croxatto': 'https://www.croxatto.com/'}
+            'croxatto': 'https://www.croxatto.com/',
+            'ahumada': 'https://www.farmaciasahumada.cl/', 'salcobrand': 'https://salcobrand.cl/', 'cruzverde': 'https://www.cruzverde.cl/',
+            'isdin': 'https://www.isdin.com/cl', 'petrizzio': 'https://petrizzio.cl/'}
 # Tiendas oficiales de cada marca (26-10-2026). fichas.py escribe assets/oficiales.js con esto y todas las páginas lo cargan.
 OFICIALES = {
     'samsung': {'name': 'Tienda Samsung', 'color': '#1428A0', 't': 'tienda'},
@@ -50,6 +52,12 @@ OFICIALES = {
     'sindelen': {'name': 'Tienda Sindelen', 'color': '#C8102E', 't': 'tienda'},
     # 16-12-2026: web de la marca de Andrés Croxatto (perfumes). Vende desde España con envío e impuestos a Chile incluidos; el precio en CLP lo da la web al abrirla desde Chile.
     'croxatto': {'name': 'Croxatto (web de la marca)', 'color': '#1A1A1A', 't': 'tienda'},
+    # 26-12-2026: farmacias y tiendas de marca de Dermocosmética
+    'ahumada': {'name': 'Farmacias Ahumada', 'color': '#E4002B', 't': 'tienda'},
+    'salcobrand': {'name': 'Salcobrand', 'color': '#0055A5', 't': 'tienda'},
+    'cruzverde': {'name': 'Cruz Verde', 'color': '#00953A', 't': 'tienda'},
+    'isdin': {'name': 'Tienda ISDIN', 'color': '#D0021B', 't': 'tienda'},
+    'petrizzio': {'name': 'Tienda Petrizzio', 'color': '#C2187A', 't': 'tienda'},
 }
 # Sin stock o ficha borrada: la oferta se oculta en la página (x:1) hasta que vuelva
 AGOTADO = {'sin stock', 'error 404', 'error 410'}
@@ -61,7 +69,8 @@ EXTRA = {'tb': ('tablets.html', 'tablet'), 'tv': ('televisores.html', 'televisor
          'lv': ('lavadoras.html', 'lavadora'), 'as': ('aspiradoras.html', 'aspiradora'), 'bt': ('batidoras.html', 'batidora'),
          'cf': ('cafeteras.html', 'cafetera'), 'fr': ('freidoras-de-aire.html', 'freidora'), 'ac': ('aires-acondicionados.html', 'aire-acondicionado'),
          'ck': ('cocinas-y-encimeras.html', 'cocina'), 'hm': ('hornos-y-microondas.html', 'horno'),
-         'co': ('colchones.html', 'colchon'), 'pf': ('perfumes.html', 'perfume')}
+         'co': ('colchones.html', 'colchon'), 'pf': ('perfumes.html', 'perfume'),
+         'dc': ('dermocosmetica.html', 'dermocosmetico')}
 
 
 def cargar_extra():
