@@ -12,11 +12,12 @@ window.__RUN = function (T, MODO) {
   (async () => {
     try {
       const s = await (await fetch(GH + 'herramientas/leer_precios.js?' + Date.now(), { cache: 'no-store' })).text();
-      (0, eval)(s + '\n;window.__L={leer,leerEntel,leerWom,leerListado,cambios,CUPONES};');
+      (0, eval)(s + '\n;window.__L={leer,leerEntel,leerCruzVerde,leerWom,leerListado,cambios,CUPONES};');
       const R = (await (await fetch(GH + 'herramientas/rutas.json?' + Date.now(), { cache: 'no-store' })).json())[T.split('-')[0]];
       JOB.n = R.length; JOB.fase = 'leyendo';
       let raw;
       if (MODO === 'entel') raw = await __L.leerEntel(R);
+      else if (T === 'cruzverde') raw = await __L.leerCruzVerde(R);
       else if (MODO === 'wom') raw = await __L.leerWom(R);
       else if (MODO === 'listado') raw = __L.leerListado(T.split('-')[0], R);
       else raw = await __L.leer(T, R);

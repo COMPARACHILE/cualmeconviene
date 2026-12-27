@@ -59,6 +59,8 @@ const LECTORES = {
     if (bs.length && bs.every(b => b.hasAttribute('disabled'))) return { e: 'sin stock' };
     const ps = [], tachados = [];
     for (const x of h.matchAll(/\$([\d.]{5,})/g)) {
+      // "($29.975 x 100 ml)" es el precio por unidad, no un segundo precio (27-12-2026)
+      if (/^\s*x\s*\d/.test(h.slice(x.index + x[0].length, x.index + x[0].length + 8))) continue;
       const pre = h.slice(Math.max(0, x.index - 500), x.index);
       if (!/line-through/.test(pre.slice(pre.lastIndexOf('<')))) ps.push(_num(x[1]));
       else tachados.push(_num(x[1]));  // precio anterior que tacha la tienda (04-11-2026)
@@ -292,6 +294,35 @@ async function leerEntel(rutas, grupo = 4) {
     document.body.appendChild(f); setTimeout(tick, 2500);
   });
   for (let i = 0; i < rutas.length; i += grupo) await Promise.all(rutas.slice(i, i + grupo).map((u, k) => uno(u, i + k)));
+  return JSON.stringify(out.sort((a, b) => a[0] - b[0]));
+}
+
+/* Cruz Verde (27-12-2026): la ficha se arma con JavaScript y el fetch llega vacío. Se abre cada una en un iframe y se lee
+   el JSON-LD ya dibujado (coincide con el precio internet visible). Desde www.cruzverde.cl/robots.txt, 2 a la vez. */
+async function leerCruzVerde(rutas) {
+  const out = [];
+  const uno = (u, i) => new Promise(res => {
+    const f = document.createElement('iframe'), id = u.match(/(\d+)\.html/)[1], t0 = Date.now();
+    f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1200px;height:800px'; f.src = u;
+    const fin = r => { out.push(r); f.remove(); res(); };
+    const tick = () => {
+      let of = null;
+      try {
+        const ld = [...f.contentDocument.querySelectorAll('script[type="application/ld+json"]')]
+          .map(x => { try { return JSON.parse(x.textContent); } catch (e) { return null; } })
+          .find(x => x && x['@type'] === 'Product' && String(x.productID) === id);
+        of = ld && [].concat(ld.offers || [])[0];
+      } catch (e) {}
+      const p = of && _num(of.price);
+      if (of && /OutOfStock|SoldOut/.test(of.availability || '')) fin([i, 0, 0, 'sin stock']);
+      else if (p) fin([i, p, 0, 0]);
+      else if (Date.now() - t0 > 35000) fin([i, 0, 0, 'sin precio']);
+      else setTimeout(tick, 500);
+    };
+    document.body.appendChild(f); setTimeout(tick, 1500);
+  });
+  let j = 0;
+  await Promise.all([0, 1].map(async () => { while (j < rutas.length) { const i = j++; await uno(rutas[i], i); } }));
   return JSON.stringify(out.sort((a, b) => a[0] - b[0]));
 }
 
