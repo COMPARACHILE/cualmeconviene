@@ -6780,5 +6780,8 @@
  "tb152649": "https://media.falabella.com/falabellaCL/152649692_01/w=600,h=600,fit=pad",
  "cs12": "https://media.falabella.com/falabellaCL/151009108_01/w=600,h=600,fit=pad",
  "cs13": "https://media.falabella.com/falabellaCL/150247035_01/w=600,h=600,fit=pad",
- "tb659570": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/cl/paris/659570999/variant/6aeb9eb3aea0d8cb93e91ff1/images/d405b5ba-8252-4fec-a677-d58ae6bc2517/659570999-0000-001.jpg"
+ "tb659570": [
+  "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-mini-witb-midnight-wifi-202610?wid=630&hei=680&fmt=jpeg&qlt=90&.v=aXQzckVJOVJ1NVB2NHlvcFdaeC9QQittaWJaY3lpUkZoOHoxY1ZVNkxVUHJFQThlZUJYRjZxdHB3bU5CSnl2UlMwWnZwL3FIMTFsdjJkaGdCV1RvWWwxRm9YR3RTV3c4UGc5eUdYK3IyTEMrczFmdFc4VEoyNjZ5V3BpZk00Z1Y",
+  "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/3840x0/filters:quality(75)/cl/paris/659570999/variant/6aeb9eb3aea0d8cb93e91ff1/images/d405b5ba-8252-4fec-a677-d58ae6bc2517/659570999-0000-001.jpg"
+ ]
 }
