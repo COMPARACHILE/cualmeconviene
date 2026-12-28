@@ -1,4 +1,4 @@
-Fotos nuevas: 23 · con error: 19 · total en la carpeta: 1795
+Fotos nuevas: 0 · con error: 19 · total en la carpeta: 1795
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -17,27 +17,4 @@ ERROR	pf66	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attach
 ERROR	pf69	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8100/MPM10003435582/full_image-1
 ERROR	pf71	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406498812/full_image-2000406498812
 ERROR	pf75	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000401991028/full_image-2000401991028
-ok	p141	11 KB	media.falabella.com
-ok	p142	11 KB	media.falabella.com
-ok	p143	6 KB	media.falabella.com
-ok	p144	6 KB	media.falabella.com
-ok	p145	13 KB	media.falabella.com
-ok	p146	16 KB	media.falabella.com
-ok	p147	11 KB	media.falabella.com
-ok	p148	7 KB	media.falabella.com
-ok	p149	11 KB	media.falabella.com
-ok	p150	11 KB	media.falabella.com
-ok	p151	23 KB	media.falabella.com
-ok	p152	6 KB	media.falabella.com
-ok	p153	8 KB	media.falabella.com
-ok	n17	3 KB	media.falabella.com
-ok	a153	5 KB	media.falabella.com
-ok	a154	7 KB	media.falabella.com
-ok	a155	9 KB	media.falabella.com
-ok	a156	16 KB	media.falabella.com
-ok	g69	19 KB	media.falabella.com
-ok	g70	16 KB	media.falabella.com
-ok	tb152649	13 KB	media.falabella.com
-ok	cs12	7 KB	media.falabella.com
-ok	cs13	8 KB	media.falabella.com
-ERROR	tb659570	HTTP Error 400: Bad Request	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/659570999/variant/6aeb9eb3aea0d8cb93e91ff1/images/d405b5ba-8252-4fec-a677-d58ae6bc2517/659570999-0000-001.jpg
+ERROR	tb659570	HTTP Error 400: Bad Request	https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/cl/paris/659570999/variant/6aeb9eb3aea0d8cb93e91ff1/images/d405b5ba-8252-4fec-a677-d58ae6bc2517/659570999-0000-001.jpg
