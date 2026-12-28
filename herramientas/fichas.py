@@ -402,7 +402,7 @@ def tabla_tecnica(x):
                   ('Precio por pulgada', plata(x['os'][0]['p'] / q['size']) if x['os'] and q.get('size') else None)]
     elif x['k'] == 'cs':
         filas += [('Marca', q.get('plat')), ('Modelo', q.get('fam')), ('Cómo se juega', {'tv': 'Se conecta al TV', 'hibrida': 'En el TV y portátil', 'portatil': 'Solo portátil'}.get(q.get('tipo'))),
-                  ('Potencia gráfica', (tflops(q.get('tf')) + (' en el TV' if q.get('tfp') else '') + (f" · {tflops(q['tfp'])} en modo portátil" if q.get('tfp') else '') + (' (estimada)' if q.get('fam') == 'Nintendo Switch 2' else '')) if q.get('tf') else None),
+                  ('Potencia gráfica', (tflops(q.get('tf')) + (' en el TV' if q.get('tfp') else '') + (f" · {tflops(q['tfp'])} en modo portátil" if q.get('tfp') else '') + (' (estimada)' if q.get('fam') == 'Nintendo Switch 2' or q.get('plat') == 'PC portátil' else '')) if q.get('tf') else None),
                   ('Almacenamiento', gb(q.get('gb'))), ('Juegos físicos', 'Lector de discos' if q.get('disco') else 'Cartuchos o digitales' if q.get('plat') == 'Nintendo' else 'Solo digitales'),
                   ('Resolución máxima', q.get('res')), ('Cuadros por segundo', f"hasta {q['fps']}" if q.get('fps') else None), ('Pantalla propia', q.get('pant')),
                   ('Juego incluido', q.get('juego')), ('Salió al mercado', q.get('year'))]
@@ -1670,9 +1670,9 @@ QUE_COMPRAR = [
                   ('Operador o liberado', 'Comprarlo liberado te deja elegir plan. Con operador, revisa la permanencia y lo que pagas en total.')],
      'preguntas': [('¿Qué significa el puntaje AnTuTu?', 'Es una prueba que mide la potencia del procesador. Mientras más alto, más rápido va el celular, pero no mide cámara ni batería.')]},
     {'slug': 'que-consola-comprar', 'k': 'cs', 'picks': picks_cs, 'h1': '¿Qué consola comprar en Chile?', 'corto': 'consola',
-     'intro': 'PlayStation, Xbox o Nintendo: la mejor depende de qué juegos quieres y dónde juegas. Aquí tienes el precio de cada una hoy y cómo elegir.',
+     'intro': 'PlayStation, Xbox, Nintendo o un PC portátil: la mejor depende de qué juegos quieres y dónde juegas. Aquí tienes el precio de cada una hoy y cómo elegir.',
      'consejos': [('Elige por los juegos que quieres', 'Los exclusivos mandan: Mario y Zelda solo en Nintendo, God of War y Spider-Man en PlayStation, Halo y Forza en Xbox.'),
-                  ('Si juegas en el sillón o viajas', 'Nintendo Switch 2 se usa en la tele y también como portátil.'),
+                  ('Si juegas en el sillón o viajas', 'Nintendo Switch 2 se usa en la tele y también como portátil. Las Lenovo Legion Go son computadores para jugar en la mano: corren juegos de PC, como los de Steam.'),
                   ('Si buscas la mejor imagen', 'PlayStation 5 y PS5 Pro son las más potentes para ver juegos en 4K y con buenos cuadros por segundo.'),
                   ('La más barata para partir', 'Xbox Series S y Switch Lite son las más baratas. Revisa si incluyen juego, porque a veces el pack sale más conveniente.'),
                   ('Juegos digitales o en disco', 'Las versiones sin lector de discos son más baratas, pero no puedes comprar ni vender juegos usados.')],

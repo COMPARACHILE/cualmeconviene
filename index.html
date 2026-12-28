@@ -543,11 +543,12 @@ button, input { font: inherit; color: inherit; }
       <div class="cat">
         <div>
           <h3><a href="/consolas">Consolas</a></h3>
-          <p class="cuenta" id="cuentaCs">PlayStation, Nintendo y Xbox.</p>
+          <p class="cuenta" id="cuentaCs">PlayStation, Nintendo, Xbox y PC portátiles.</p>
           <ul>
             <li><a href="/consolas?marca=PlayStation">PlayStation 5</a></li>
             <li><a href="/consolas?marca=Nintendo">Nintendo Switch</a></li>
             <li><a href="/consolas?marca=Xbox">Xbox</a></li>
+            <li><a href="/consolas?marca=PC%20port%C3%A1til">PC portátil</a></li>
             <li><a href="/consolas?uso=portatil">Para llevar</a></li>
           </ul>
         </div>
@@ -966,7 +967,7 @@ fetch('/assets/portada.json', { cache: 'no-cache' }).then(r => r.json()).catch((
   const nRef = PH.filter(e => e.raw.refurb).length;
   if (PH.length) $('cuentaPh').innerHTML = `<b>${PH.length - nRef}</b> nuevos y <b>${nRef}</b> reacondicionados, desde <b>${desde(PH.filter(e => !e.raw.refurb))}</b>`;
   if (TB.length) $('cuentaTb').innerHTML = `<b>${TB.length}</b> tablets desde <b>${desde(TB)}</b>`;
-  if (CS.length) $('cuentaCs').innerHTML = `<b>${CS.length}</b> consolas de PlayStation, Nintendo y Xbox, desde <b>${desde(CS)}</b>`;
+  if (CS.length) $('cuentaCs').innerHTML = `<b>${CS.length}</b> consolas de PlayStation, Nintendo, Xbox y PC portátiles, desde <b>${desde(CS)}</b>`;
   if (LV.length) $('cuentaLv').innerHTML = `<b>${LV.length}</b> lavadoras, lavasecas y secadoras, desde <b>${desde(LV)}</b>`;
   if (AS.length) $('cuentaAs').innerHTML = `<b>${AS.length}</b> aspiradoras robot, verticales y de arrastre, desde <b>${desde(AS)}</b>`;
   if (BT.length) $('cuentaBt').innerHTML = `<b>${BT.length}</b> batidoras de pedestal, de mano y de inmersión, desde <b>${desde(BT)}</b>`;

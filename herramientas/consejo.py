@@ -328,6 +328,9 @@ def pros_y_ojos(x, pares, plural):
         if q.get('gama') == 'e': O('Es de la gama de entrada de su marca')
     if k == 'cs':
         B('Trae lector de discos: puedes comprar juegos usados o prestarlos') if q.get('disco') else (O('No lee discos: solo juegos digitales') if q.get('plat') != 'Nintendo' else None)
+        if q.get('plat') == 'PC portátil':
+            B('Es un computador para jugar en la mano: corre juegos de PC, como los de Steam')
+            O('Para verla en el televisor necesitas un cable o adaptador USB-C, que se compra aparte')
         if q.get('juego'): B(f"Incluye {q['juego']}")
         if (q.get('gb') or 0) <= 64: O(f"{_F.gb(q['gb'])} de almacenamiento: vas a necesitar una tarjeta de memoria")
         if (q.get('year') or 2026) <= 2019: O(f"Salió en {q['year']}: ya existe una generación más nueva")

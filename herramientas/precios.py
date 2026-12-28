@@ -213,8 +213,12 @@ def aplicar_cupones(carpeta, grupos, RT):
                         if q.get('app'): cup['app'] = 1
                         if q.get('sf'): cup['sf'] = 1  # la tienda no informa el vencimiento: v es solo el límite interno
                         pct = re.search(r'(\d+)\s*%', cup['l']) or re.search(r'(?<!\d)(\d{1,2})$', q['c'])
-                        dcto = int(pct.group(1)) if pct else 0
+                        # Cupón de monto fijo (28-12-2026): Falabella lo rotula "Cupón 300K" = $300.000 menos (SIGNATURE27 no es 27%)
+                        fijo = re.search(r'(\d+)\s*K\b', cup['l'])
+                        dcto = int(pct.group(1)) if pct and not fijo else 0
                         base = q.get('b') or o.get('p')
+                        if fijo and base and 0 < base - int(fijo.group(1)) * 1000 < o['p']:
+                            cup['pc'] = base - int(fijo.group(1)) * 1000
                         if 0 < dcto < 100:
                             if '%' not in cup['l']: cup['l'] = f'Cupón {dcto}%'
                             if base and round(base * (100 - dcto) / 100) < o['p']:
