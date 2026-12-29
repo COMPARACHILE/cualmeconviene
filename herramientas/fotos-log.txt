@@ -1,4 +1,4 @@
-Fotos nuevas: 1 · con error: 18 · total en la carpeta: 1796
+Fotos nuevas: 0 · con error: 18 · total en la carpeta: 1796
 ERROR	fr18	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/D122/2000402621771/2000402621771_2.jpg
 ERROR	tv500102	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000410810020/full_image-2000410810020
 ERROR	tv500119	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000405425109/full_image-2000405425109
@@ -17,4 +17,3 @@ ERROR	pf66	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attach
 ERROR	pf69	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/MKP/8100/MPM10003435582/full_image-1
 ERROR	pf71	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406498812/full_image-2000406498812
 ERROR	pf75	HTTP Error 403: Forbidden	https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000401991028/full_image-2000401991028
-ok	tb659570	2 KB	store.storeimages.cdn-apple.com
