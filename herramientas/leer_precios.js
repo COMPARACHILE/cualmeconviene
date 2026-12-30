@@ -106,8 +106,8 @@ const LECTORES = {
   },
   // Tiendas oficiales de cada marca (26-10-2026): precio público de la ficha, sin tarjeta
   samsung: (h, u) => _samsung(h, u), lg: h => _oficial(h), hp: h => _oficial(h), nespresso: h => _oficial(h), sindelen: h => _oficial(h), croxatto: h => _croxatto(h), dolcegusto: h => _oficial(h),
-  // Dermocosmética (26-12-2026). Ahumada: el JSON-LD trae el precio de cualquier día; el de "Todos los miércoles" no se usa.
-  ahumada: h => _oficial(h), cruzverde: h => _oficial(h), petrizzio: h => _oficial(h), salcobrand: h => _salcobrand(h), isdin: h => _isdin(h),
+  // Dermocosmética (26-12-2026). Ahumada: ver _ahumada (el de "Todos los miércoles", solo para socios, no se usa).
+  ahumada: h => _ahumada(h), cruzverde: h => _oficial(h), petrizzio: h => _oficial(h), salcobrand: h => _salcobrand(h), isdin: h => _isdin(h),
   apple: (h, u) => _apple(h, u),
   movistar(h) {
     if (/schema.org\/OutOfStock/.test(h)) return { e: 'sin stock' };
@@ -180,6 +180,17 @@ function _oficial(h) {
   const np = _precio((h.match(/"price"\s*:\s*"?([\d.]+)/) || [])[1]);
   if (np > 1000) return /"inStock"\s*:\s*false/.test(h) ? { e: 'sin stock' } : { p: np, c: 0 };
   return { e: 'sin precio' };
+}
+/* Ahumada (30-12-2026): los miércoles el JSON-LD y el precio grande traen el descuento de socios "Ahumada Contigo"
+   (imagen promotion-badge con alt "Loyalty Familia Ahumada"). Ese día vale el "Precio normal" tachado, que paga cualquiera. */
+function _ahumada(h) {
+  const r = _oficial(h);
+  if (!r.p) return r;
+  const z = new DOMParser().parseFromString(h, 'text/html').querySelector('.product-detail .prices');
+  // La imagen está en todas las fichas; solo trae src (porcentaje_30_descuento_pdp.png) cuando el descuento es de socios
+  if (!z || ![...z.querySelectorAll('img')].some(i => /loyalty/i.test(i.getAttribute('alt')) && i.getAttribute('src'))) return r;
+  const n = _num((((z.querySelector('del .value, .strike-through .value') || {}).textContent || '').match(/\$\s*([\d.]+)/) || [])[1]);
+  return n > r.p ? { p: n, c: 0 } : r;
 }
 /* Apple: la página de compra trae "products":[{name, price:{fullPrice}}]; ?m= es el comienzo del nombre del modelo */
 function _apple(h, u) {
@@ -283,9 +294,12 @@ async function leerEntel(rutas, grupo = 4) {
     const f = document.createElement('iframe');
     f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1200px;height:900px';
     f.src = u; const t0 = Date.now();
+    // La ficha muestra primero el precio de la capacidad menor: si el enlace trae capacidad, se espera a que quede elegida (30-12-2026).
+    const g = (u.match(/-(\d+)-?([gt])b(?=[-/])/i) || []).slice(1);
     const tick = () => {
       let txt = ''; try { txt = f.contentDocument.body.innerText; } catch (e) {}
-      const p = _num((txt.match(/Precio oferta:\s*\$\s*([\d.]+)/) || txt.match(/Precio General:\s*\$\s*([\d.]+)/) || [])[1]);
+      const cap = !g.length || new RegExp('Capacidad:\\s*' + g[0] + '\\s*' + g[1] + 'B', 'i').test(txt);
+      const p = cap && _num((txt.match(/Precio oferta:\s*\$\s*([\d.]+)/) || txt.match(/Precio General:\s*\$\s*([\d.]+)/) || [])[1]);
       const listo = f.contentDocument && f.contentDocument.readyState === 'complete';
       if (p) { out.push([i, p, 0, 0]); f.remove(); res(); }
       else if (Date.now() - t0 > 20000) { out.push([i, 0, 0, listo && !/Capacidad/.test(txt) ? 'sin stock' : 'sin precio']); f.remove(); res(); }
